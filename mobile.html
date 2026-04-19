@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+<head>
+<title>📱 Mobile Brands - Amazon</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <button id="backBtn" onclick="goHome()">←</button>
+
+<div class="brands-header">
+  <h1>shop by brand</h1>
+</div>
+
+<!-- BRANDS GRID -->
+<div class="brands-grid">
+
+  <div class="brand-card" onclick="showBrand('samsung')">
+    <img src="https://i.ibb.co/xS5c12wB/hgygghvhbbh.jpg">
+  </div>
+  
+  <div class="brand-card" onclick="showBrand('apple')">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg">
+  </div>
+  
+  <div class="brand-card" onclick="showBrand('oppo')">
+    <img src="https://i.ibb.co/WWXGMVCC/cusdcguasg.jpg">
+  </div>
+  
+  <div class="brand-card" onclick="showBrand('mi')">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/2/29/Xiaomi_logo.svg">
+  </div>
+
+  <div class="brand-card" onclick="showBrand('vivo')">
+    <img src="https://i.ibb.co/PsPgyfHb/chjshdhssc.jpg">
+  </div>
+
+  <div class="brand-card" onclick="showBrand('iqoo')">
+    <img src="https://i.ibb.co/S7WwWdrX/wsdwudsbd.jpg">
+  </div>
+
+  <div class="brand-card" onclick="showBrand('oneplus')">
+    <img src="https://i.ibb.co/HfqqnmXY/jshcshidx.jpg">
+  </div>
+
+  <div class="brand-card" onclick="showBrand('snapdragon')">
+    <img src="https://i.ibb.co/tMWghF63/hhsdj.jpg">
+  </div>
+
+  <div class="brand-card" onclick="showBrand('realme')">
+    <img src="https://i.ibb.co/xtzp1QNj/okknjajosoaskd.jpg">
+  </div>
+
+  <div class="brand-card" onclick="showBrand('android')">
+    <img src="https://i.ibb.co/jcT6nwc/hihdihucsdx.jpg">
+  </div>
+
+  <div class="brand-card" onclick="showBrand('tecno')">
+    <img src="https://i.ibb.co/dsW08G9J/rknkjocjoajsdcf.jpg">
+  </div>
+
+  <div class="brand-card" onclick="showBrand('lava')">
+    <img src="https://i.ibb.co/whDsHKtx/jcjsbdjcbas.jpg">
+  </div>
+
+  <div class="brand-card" onclick="showBrand('infinix')">
+    <img src="https://i.ibb.co/HLVZbG53/yscuhscsk.jpg">
+  </div>
+
+  <div class="brand-card" onclick="showBrand('apple laptop')">
+    <img src="https://i.ibb.co/GBQJY5n/kmnjhuyghbh.jpg">
+  </div>
+</div>
+
+<script src="products.js"></script>
+
+
+<script>
+function goHome() {
+  window.location.href = "index.html";
+}
+
+function showBrand(brand) {
+  window.location.href = `brand.html?brand=${brand}`;
+}
+</script>
+
+
+
+
+</body>
+</html>

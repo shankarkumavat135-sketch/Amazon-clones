@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>👔 Fashion Man Brands - Premium Collection</title>
+<link rel="stylesheet" href="style.css"> <!-- Aapka same CSS use karo -->
+</head>
+<body>
+
+<div class="brands-header">
+  <h1>shop by brand</h1>
+</div>
+
+<!-- FASHION MAN BRANDS GRID -->
+<div class="brands-grid">
+
+  <!-- LEVIS -->
+  <div class="brand-card" onclick="showBrand('levis')">
+    <img src="https://i.ibb.co/7X9Q3mL/levis-logo.png" onerror="this.src='https://via.placeholder.com/200x200/ff6b6b/ffffff?text=Levis'">
+    <div class="brand-name">Levis</div>
+  </div>
+  
+  <!-- PUMA -->
+  <div class="brand-card" onclick="showBrand('puma')">
+    <img src="https://i.ibb.co/1qP5Z5Z/puma-logo.png" onerror="this.src='https://via.placeholder.com/200x200/667eea/ffffff?text=Puma'">
+    <div class="brand-name">Puma</div>
+  </div>
+  
+  <!-- ADIDAS -->
+  <div class="brand-card" onclick="showBrand('adidas')">
+    <img src="https://i.ibb.co/DL0bYkR/adidas-logo.png" onerror="this.src='https://via.placeholder.com/200x200/4facfe/ffffff?text=Adidas'">
+    <div class="brand-name">Adidas</div>
+  </div>
+  
+  <!-- NIKE -->
+  <div class="brand-card" onclick="showBrand('nike')">
+    <img src="https://i.ibb.co/0mQbYkR/nike-logo.png" onerror="this.src='https://via.placeholder.com/200x200/f093fb/ffffff?text=Nike'">
+    <div class="brand-name">Nike</div>
+  </div>
+
+  <!-- JACK & JONES -->
+  <div class="brand-card" onclick="showBrand('jackjones')">
+    <img src="https://i.ibb.co/7vZ5Z5Z/jackjones-logo.png" onerror="this.src='https://via.placeholder.com/200x200/feca57/333333?text=JackJones'">
+    <div class="brand-name">Jack & Jones</div>
+  </div>
+
+  <!-- U.S. POLO ASSN -->
+  <div class="brand-card" onclick="showBrand('uspollo')">
+    <img src="https://i.ibb.co/D8Q3mL/uspollo-logo.png" onerror="this.src='https://via.placeholder.com/200x200/fa709a/ffffff?text=USPolo'">
+    <div class="brand-name">U.S. Polo</div>
+  </div>
+
+  <!-- ALLEN SOLLY -->
+  <div class="brand-card" onclick="showBrand('allensolly')">
+    <img src="https://i.ibb.co/1rP5Z5Z/allensolly-logo.png" onerror="this.src='https://via.placeholder.com/200x200/43e97b/ffffff?text=AllenSolly'">
+    <div class="brand-name">Allen Solly</div>
+  </div>
+
+  <!-- PETER ENGLAND -->
+  <div class="brand-card" onclick="showBrand('peterengland')">
+    <img src="https://i.ibb.co/bL0bYkR/peterengland-logo.png" onerror="this.src='https://via.placeholder.com/200x200/00f2fe/333333?text=PeterEngland'">
+    <div class="brand-name">Peter England</div>
+  </div>
+
+  <!-- VAN HEUSEN -->
+  <div class="brand-card" onclick="showBrand('vanheusen')">
+    <img src="https://i.ibb.co/0nQbYkR/vanheusen-logo.png" onerror="this.src='https://via.placeholder.com/200x200/f5576c/ffffff?text=VanHeusen'">
+    <div class="brand-name">Van Heusen</div>
+  </div>
+
+  <!-- ROADSTER -->
+  <div class="brand-card" onclick="showBrand('roadster')">
+    <img src="https://i.ibb.co/7vZ5Z5Z/roadster-logo.png" onerror="this.src='https://via.placeholder.com/200x200/f8f9fa/333333?text=Roadster'">
+    <div class="brand-name">Roadster</div>
+  </div>
+
+  <!-- HRX -->
+  <div class="brand-card" onclick="showBrand('hrx')">
+    <img src="https://i.ibb.co/D8Q3mL/hrx-logo.png" onerror="this.src='https://via.placeholder.com/200x200/38f9d7/333333?text=HRX'">
+    <div class="brand-name">HRX</div>
+  </div>
+
+  <!-- FBB -->
+  <div class="brand-card" onclick="showBrand('fbb')">
+    <img src="https://i.ibb.co/1rP5Z5Z/fbb-logo.png" onerror="this.src='https://via.placeholder.com/200x200/4ecdc4/ffffff?text=FBB'">
+    <div class="brand-name">FBB</div>
+  </div>
+
+  <!-- GENERIC -->
+  <div class="brand-card" onclick="showBrand('generic')">
+    <img src="https://i.ibb.co/bL0bYkR/generic-fashion.png" onerror="this.src='https://via.placeholder.com/200x200/ddd/666666?text=All+Brands'">
+    <div class="brand-name">All Brands</div>
+  </div>
+
+</div>
+
+<script src="products.js"></script>
+
+<script>
+function goHome() {
+  window.location.href = "index.html";
+}
+
+function showBrand(brand) {
+  window.location.href = `brand.html?brand=${brand}&category=Fashion Man`;
+}
+</script>
+
+</body>
+</html>

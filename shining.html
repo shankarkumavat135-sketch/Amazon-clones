@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Amazon - Sign In</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            padding: 40px;
+            max-width: 420px;
+            width: 100%;
+            text-align: center;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .logo {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 20px;
+            background: #ff9900;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: bold;
+            color: white;
+        }
+
+        h2 {
+            color: #111;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+
+        .google-btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            background: #4285f4;
+            color: white;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .google-btn:hover {
+            background: #3367d6;
+            transform: translateY(-1px);
+            box-shadow: 0 8px 20px rgba(66,133,244,0.3);
+        }
+
+        .google-icon {
+            width: 20px;
+            height: 20px;
+            background: white;
+            border-radius: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 24px 0;
+            color: #999;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: #eee;
+        }
+
+        .divider span {
+            padding: 0 16px;
+            font-size: 14px;
+        }
+
+        .email-inputs {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        .email-input {
+            width: 100%;
+            padding: 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-size: 16px;
+            margin-bottom: 12px;
+            transition: border-color 0.3s ease;
+        }
+
+        .email-input:focus {
+            outline: none;
+            border-color: #ff9900;
+        }
+
+        .email-btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            background: #ff9900;
+            color: white;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .email-btn:hover {
+            background: #e68900;
+            transform: translateY(-1px);
+        }
+
+        .status {
+            padding: 12px;
+            border-radius: 10px;
+            margin: 16px 0;
+            font-weight: 500;
+            display: none;
+        }
+
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .back-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            background: #6b7280;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: #4b5563;
+        }
+
+        .loading {
+            display: none;
+            color: #4285f4;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="logo">A</div>
+        <h2>Sign In</h2>
+        <p class="subtitle">Continue to Amazon</p>
+
+        <button class="google-btn" onclick="loginWithGoogle()">
+            <div class="google-icon">G</div>
+            Continue with Google
+        </button>
+
+        <div class="divider">
+            <span>or</span>
+        </div>
+
+        <div class="email-inputs">
+            <input type="email" id="emailInput" class="email-input" placeholder="Email">
+            <input type="password" id="passwordInput" class="email-input" placeholder="Password">
+        </div>
+
+        <button class="email-btn" onclick="loginWithEmail()">
+            Continue with Email
+        </button>
+
+        <div id="statusMsg" class="status"></div>
+        <div id="loading" class="loading">Signing in...</div>
+
+        <button class="back-btn" onclick="goBack()">
+            ← Back to Amazon
+        </button>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+        import { getAuth, signInWithPopup, GoogleAuthProvider, signInWithEmailAndPassword, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
+
+        // 🔥 YOUR FIREBASE CONFIG YAHAN DALEN
+        const firebaseConfig = {
+            apiKey: "AIzaSyA...YOUR_API_KEY...",  // ← YAHAN DALEN
+            authDomain: "your-project.firebaseapp.com",  // ← YAHAN DALEN
+            projectId: "your-project",  // ← YAHAN DALEN
+            storageBucket: "your-project.appspot.com",  // ← YAHAN DALEN
+            messagingSenderId: "123456789",  // ← YAHAN DALEN
+            appId: "1:123456789:web:abcdef123456"  // ← YAHAN DALEN
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const provider = new GoogleAuthProvider();
+
+        // Global functions
+        window.loginWithGoogle = async function() {
+            try {
+                showLoading(true);
+                showStatus('Opening Google login...', 'success');
+                
+                const result = await signInWithPopup(auth, provider);
+                const user = result.user;
+                
+                // Success - Send data back to parent
+                sendToParent(user);
+                showStatus(`Welcome ${user.displayName}!`, 'success');
+                
+            } catch (error) {
+                console.error('Google Login Error:', error);
+                showStatus(`Login failed: ${error.message}`, 'error');
+            } finally {
+                showLoading(false);
+            }
+        };
+
+        window.loginWithEmail = async function() {
+            const email = document.getElementById('emailInput').value;
+            const password = document.getElementById('passwordInput').value;
+
+            if (!email || !password) {
+                showStatus('Please enter email & password', 'error');
+                return;
+            }
+
+            try {
+                showLoading(true);
+                const result = await signInWithEmailAndPassword(auth, email, password);
+                sendToParent(result.user);
+                showStatus('Email login successful!', 'success');
+            } catch (error) {
+                showStatus(`Email login failed: ${error.message}`, 'error');
+            } finally {
+                showLoading(false);
+            }
+        };
+
+        window.goBack = function() {
+            if (window.opener) {
+                window.close();
+            } else {
+                window.location.href = 'index.html';
+            }
+        };
+
+        // Utility functions
+        function showStatus(message, type) {
+            const status = document.getElementById('statusMsg');
+            status.textContent = message;
+            status.className = `status ${type}`;
+            status.style.display = 'block';
+        }
+
+        function showLoading(show) {
+            document.getElementById('loading').style.display = show ? 'block' : 'none';
+        }
+
+        function sendToParent(user) {
+            if (window.opener) {
+                window.opener.postMessage({
+                    type: 'LOGIN_SUCCESS',
+                    user: {
+                        displayName: user.displayName,
+                        email: user.email,
+                        photoURL: user.photoURL,
+                        uid: user.uid
+                    }
+                }, '*');
+            }
+        }
+
+        // Listen for auth state changes
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                sendToParent(user);
+            }
+        });
+
+        // Receive message from parent
+        window.addEventListener('message', (event) => {
+            if (event.data.getUser) {
+                // Parent requesting user data
+            }
+        });
+
+        // Allow popups (important for mobile)
+        document.addEventListener('click', () => {
+            if (window.navigator.userAgent.includes('Mobile')) {
+                document.querySelector('.google-btn').focus();
+            }
+        }, { once: true });
+    </script>
+</body>
+</html>

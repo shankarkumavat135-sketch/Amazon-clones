@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔍 Search Amazon</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- NAVBAR - UPAR WALA SEARCH BAR HATA DIYA -->
+    <div class="navbar">
+        <div class="logo">
+            <img src="https://i.ibb.co/nq3rXScX/Whats-App-Image-2026-03-15-at-03-26-42-removebg-preview-1.png">
+        </div>
+        <div class="location">Gujarat</div>
+        
+        <!-- ❌ UPAR WALA SEARCH BAR HATAYA -->
+        <div class="search" style="visibility: hidden;">
+            <select><option>All</option></select>
+            <input type="text" placeholder="Search">
+            <button>🔍</button>
+        </div>
+        
+        <div class="nav-right">
+          <div id="userSection" onclick="openLogin()" style="cursor:pointer;">
+           <p id="userText">Sign In</p>
+           <img id="userPhoto" style="width:35px;border-radius:50%;display:none;">
+           </div>
+            <p onclick="openOrders()" style="cursor:pointer;">My Order</p>
+
+           <!-- Navbar ka Cart Button (sirf ye change karein) -->
+           <div class="cart-container" onclick="window.location.href='cart.html'">
+                <button class="cart-btn">
+                     Cart
+                </button>
+            </div>
+
+</div>
+
+</div>
+    </div>
+
+    <!-- MAIN SEARCH CONTENT - SIRF YEHI EK HI SEARCH BOX -->
+    <div class="search-container">
+        <div class="search-header">
+            <h1>🔍 Search Products</h1>
+            <p>Type product name and press Enter</p>
+        </div>
+        
+        <!-- ✅ SIRF YE EK HI SEARCH BOX -->
+        <div class="search-box-large">
+            <input type="text" id="productSearchInput" 
+                   placeholder="iPhone, Laptop, Watch, Shoes..." 
+                   autofocus>
+            <button onclick="performSearch()">▶️ Enter</button>
+        </div>
+        
+        <div class="search-hint">
+            <p>Try: iPhone, MacBook, Sony, Watch, PS5</p>
+        </div>
+    </div>
+
+    
+</body>
+
+<script>
+function goBack() {
+    window.location.href = 'index.html';
+}
+
+function performSearch() {
+    const query = document.getElementById('productSearchInput').value.trim();
+
+    if (!query) {
+        alert('Please enter product name!');
+        return;
+    }
+
+    // ✅ results page open
+    window.location.href = `search-results.html?query=${encodeURIComponent(query)}`;
+}
+
+// Enter key press
+document.getElementById('productSearchInput').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') performSearch();
+});
+
+// Simple functions
+function openLogin(){ alert('Please login from home page'); }
+function openOrders(){ window.location.href = 'orders.html'; }
+</script>
+
+
+<script>
+function openOrders(){
+   window.location.href = "orders.html";
+}
+</script>
+
+
+</body>
+</html>

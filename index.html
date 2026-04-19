@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Amazon Clone</title>
+<link rel="stylesheet" href="style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+
+
+
+<!-- HEADER -->
+<div class="navbar">
+
+<div class="logo">
+<img src="https://i.ibb.co/nq3rXScX/Whats-App-Image-2026-03-15-at-03-26-42-removebg-preview-1.png">
+</div>
+
+<div class="location">Gujarat</div>
+
+<div class="search">
+    <select id="searchCategory">
+        <option>All</option>
+        <option>Electronics</option>
+        <option>Fashion</option>
+    </select>
+    
+    <input type="text" placeholder="Search products..." onclick="goToSearch()">
+
+    <!-- Search button भी same काम करेगा -->
+    <button onclick="openSearchPage()" style="cursor:pointer;">🔍</button>
+</div>
+
+<div class="nav-right">
+<div id="userSection" onclick="openLogin()" style="cursor:pointer;">
+<p id="userText">Sign In</p>
+<img id="userPhoto" style="width:35px;border-radius:50%;display:none;">
+</div>
+<p onclick="openOrders()" style="cursor:pointer;">My Order</p>
+
+<!-- Navbar ka Cart Button (sirf ye change karein) -->
+<div class="cart-container" onclick="window.location.href='cart.html'">
+  <button class="cart-btn">
+    Cart
+  </button>
+</div>
+
+</div>
+
+</div>
+
+
+<!-- LOGIN POPUP -->
+<!-- LOGIN POPUP - YE PART REPLACE KAREIN -->
+<div id="loginPage" class="login-overlay">
+  <div class="login-box">
+    <span class="close-btn" onclick="closeLogin()">✖</span>
+    <h2>Login</h2>
+
+    <!-- ✅ YE BUTTONS UPDATE KAREIN -->
+    <button class="login-btn google" onclick="openGoogleLogin()">
+      Login with Google
+    </button>
+
+    <button class="login-btn facebook" onclick="loginWithFacebook()">
+      Login with Facebook
+    </button>
+
+    <button class="login-btn telegram" onclick="loginWithTelegram()">
+      Login with Telegram
+    </button>
+
+    <hr>
+
+    <input type="email" id="email" placeholder="Email">
+    <input type="password" id="password" placeholder="Password">
+    <button class="login-btn email-btn" onclick="login()">
+      Login
+    </button>
+  </div>
+</div>
+
+
+
+
+
+<!-- SIDE MENU - Fully Functional -->
+<div id="sideMenu" class="side-menu open">
+
+  <!-- FIXED CLOSE BUTTON - Ye button ab fixed rahega -->
+  <div class="fixed-close-wrapper">
+  <button class="menu-close-btn fixed-close-btn" onclick="closeMenu()">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+      <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  </button>
+  </div>
+
+  <!-- Menu Header -->
+  <div class="menu-header">
+    <div id="overlay" onclick="closeMenu()"></div>
+        <h3 id="menuUser">Hello, Sign In</h3>
+  </div>
+
+  <!-- SCROLLABLE CONTENT -->
+  <div class="menu-section">
+    <h4>🔥 Trending</h4>
+    <p onclick="filterProducts('Sell')">Bestsellers</p>
+    <p onclick="filterProducts('Fresh')">New Releases</p>
+    <p onclick="showAll()">Movers & Shakers</p>
+  </div>
+
+  <div class="menu-section">
+        <h4>📱 Digital Content & Devices</h4>
+        <p>Echo & Alexa</p>
+        <p>Fire TV</p>
+        <p>Kindle E-Readers & eBooks</p>
+        <p>Audible Audiobooks</p>
+        <p>Amazon Prime Video</p>
+        <p>Amazon Prime Music</p>
+  </div>
+
+  <div class="menu-section">
+        <h4>🛒 Shop by Category</h4>
+        <p onclick="openMobile()">Mobiles, Computers</p>
+        <p onclick="filterProducts('Electronic')">TV, Appliances, Electronics</p>
+        <p onclick="openFashion()">Men's Fashion</p>
+        <p onclick="filterProducts('Fashion Woman')">Women's Fashion</p>
+        <p onclick="showAll()">See All →</p>
+  </div>
+
+  <div class="menu-section">
+        <h4>🎁 Programs & Features</h4>
+        <p>Gift Cards & Mobile Recharges</p>
+        <p>Amazon Launchpad</p>
+        <p>Amazon Business</p>
+        <p>Handloom & Handicrafts</p>
+        <p>See All →</p>
+  </div>
+
+  <div class="menu-section">
+        <h4>❓ Help & Settings</h4>
+        <p onclick="openShiningPage()">Your Account</p>
+        <p onclick="openOrders()">Customer Service</p>
+        <p id="menuSignIn" onclick="openLogin()">Sign In</p>
+        <p onclick="openOrders()">Your Orders</p>
+        <hr>
+        <p onclick="logout()">Sign Out</p>
+  </div>
+</div>
+
+
+<!-- Filter Buttons -->
+
+
+
+<div class="filter-buttons">
+
+    <div class="menu-btn" onclick="openMenu()"> ☰ All</div>
+    <button onclick="filterProducts('all')">All</button>
+    <button onclick="filterProducts('Fresh')">Freshs</button>
+    <button onclick="openMX()">MX Players</button>
+    <button onclick="filterProducts('Sell')">Sells</button>
+    <button onclick="openMobile()">Mobiles</button>
+    <button onclick="filterProducts('Electronic')">Electronics</button>
+    <button onclick="openFashion()">Fashion Man</button>
+    <button onclick="filterProducts('Fashion Woman')">Fashion Womans</button>
+    <button onclick="filterProducts('Furniture')">Furnitures</button>
+    <button onclick="showWatch()">Watchs</button>
+    <button onclick="filterProducts('Home')">Homes</button>
+</div>
+
+
+
+<!-- Category Slider Modal - Filter buttons के बाद add करें -->
+<div id="categorySlider" class="category-slider">
+    <div class="category-slider-content">
+        <span class="close-btn" onclick="closeCategorySlider()">✖</span>
+        <h2>All Categories</h2>
+        <div class="category-grid">
+            <!-- यहाँ सभी categories की list होगी -->
+            <button onclick="filterProducts('Fresh')">Fresh</button>
+            <button onclick="showMobiles()">Mobiles</button>
+            <!-- बाकी categories... -->
+        </div>
+    </div>
+</div>
+
+
+
+<script>
+function openMX(){
+window.open("https://www.mxplayer.in/");
+}
+</script>
+
+<!-- Slider Start -->
+<div class="home-slider">
+  <div class="slides">
+    <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8">
+    <img src="https://images.unsplash.com/photo-1518770660439-4636190af475">
+    <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c">
+    <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9">
+    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30">
+  </div>
+</div>
+<!-- Slider End -->
+
+<!-- MOBILE BRANDS section को slider के ठीक बाद रखें -->
+
+<!-- ALL PRODUCT SECTION -->
+ 
+<div id="allProducts" class="all-products"></div>
+
+
+<script src="products.js"></script>
+<script src="script.js"></script>
+
+
+<script>
+// Navbar page ke JS mein ye add karein
+function updateCartCount() {
+    let userCart = JSON.parse(localStorage.getItem('userCart')) || [];
+    const totalItems = userCart.reduce((sum, item) => sum + item.quantity, 0);
+    const badge = document.getElementById('cartCount');
+    badge.textContent = totalItems || '0';
+    badge.style.display = totalItems > 0 ? 'flex' : 'none';
+}
+
+// Page load par
+document.addEventListener('DOMContentLoaded', updateCartCount);
+</script>
+
+
+<script>
+  function openLogin(){
+  document.getElementById("loginPage").style.display = "flex";
+}
+
+function closeLogin(){
+  document.getElementById("loginPage").style.display = "none";
+}
+</script>
+
+
+<script>
+function filterProducts(category){
+
+if(category === "all"){
+    displayProducts(products);   // 👈 sab products wapas dikhao
+    return;
+}
+
+let filtered = products.filter(function(product){
+    return product.category === category;
+});
+
+displayProducts(filtered);
+
+}
+</script>
+
+
+<script>
+
+function openMenu(){
+    document.getElementById("sideMenu").classList.add("active");
+    document.body.style.overflow = "hidden";
+    console.log("Menu Opened!"); // Debug
+}
+
+function closeMenu(){
+    document.getElementById("sideMenu").classList.remove("active");
+    document.body.style.overflow = "auto";
+    console.log("Menu Closed!"); // Debug
+}
+
+</script>
+
+
+<script>
+
+function searchProducts(){
+
+let input = document.getElementById("searchInput").value.toLowerCase();
+
+let products = document.querySelectorAll(".product-box");
+
+products.forEach(function(product){
+
+let name = product.querySelector("h4").innerText.toLowerCase();
+
+if(name.includes(input)){
+   product.style.display = "block";   // ✅ FIX
+}
+else{
+product.style.display = "none";
+}
+
+});
+
+}
+
+</script>
+
+
+<footer class="footer">
+
+<div class="footer-container">
+
+<div class="footer-box">
+<h3>Get to Know Us</h3>
+<p>About Us</p>
+<p>Careers</p>
+<p>Press Releases</p>
+<p>Amazon Science</p>
+</div>
+
+<div class="footer-box">
+<h3>Connect with Us</h3>
+<p>Facebook</p>
+<p>Twitter</p>
+<p>Instagram</p>
+</div>
+
+<div class="footer-box">
+<h3>Make Money with Us</h3>
+<p>Sell on Amazon</p>
+<p>Affiliate Program</p>
+<p>Advertise Your Products</p>
+</div>
+
+<div class="footer-box">
+<h3>Let Us Help You</h3>
+<p>Your Account</p>
+<p>Returns Centre</p>
+<p>Help</p>
+</div>
+
+</div>
+<div class="footer-bottom">
+<p>© 2026 Your Company. All Rights Reserved.</p>
+</div>
+
+</footer>
+
+
+<!-- YE SIRF EK BAAR RAKHEIN (searchProducts ke baad) -->
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyDG...",  // ← APNA CONFIG DALEN
+  authDomain: "amazonclone-2024.firebaseapp.com",
+  projectId: "amazonclone-2024",
+  appId: "1:123456:web:abc123"
+};
+
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+
+function openGoogleLogin() {
+    var provider = new firebase.auth.GoogleAuthProvider();
+    auth.signInWithPopup(provider)
+    .then(function(result) {
+        var user = result.user;
+        document.getElementById("userText").innerText = "Hello, " + user.displayName;
+        document.getElementById("userPhoto").src = user.photoURL;
+        document.getElementById("userPhoto").style.display = "block";
+        document.getElementById("loginPage").style.display = "none";
+        document.getElementById("menuUser").innerText = "Hello, " + user.displayName;
+        alert("✅ Login Successful!");
+    })
+    .catch(function(error) {
+        alert("❌ " + error.message);
+    });
+}
+
+function login() {
+    let email = document.getElementById("email").value;
+    let password = document.getElementById("password").value;
+    if(email === "" || password === "") return alert("Enter email & password");
+    
+    auth.signInWithEmailAndPassword(email, password)
+    .then(function(userCredential) {
+        let user = userCredential.user;
+        document.getElementById("userText").innerText = "Hello, " + user.email;
+        document.getElementById("loginPage").style.display = "none";
+        alert("✅ Login Successful!");
+    })
+    .catch(function(error) {
+        alert("❌ " + error.message);
+    });
+}
+
+function logout() {
+    auth.signOut().then(function() {
+        document.getElementById("userText").innerText = "Sign In";
+        document.getElementById("userPhoto").style.display = "none";
+    });
+}
+
+function loginWithFacebook(){ alert("Coming soon"); }
+function loginWithTelegram(){ alert("Coming soon"); }
+</script>
+
+
+<script>
+function loginWithFacebook(){
+  alert("Facebook login coming soon");
+}
+
+function loginWithTelegram(){
+  alert("Telegram login coming soon");
+}
+</script>
+
+
+<script>
+  // index.html ke end mein ye add karein
+window.addEventListener('message', function(event) {
+    if (event.data.type === 'LOGIN_SUCCESS' && event.data.user) {
+        const user = event.data.user;
+        
+        // Update navbar
+        document.getElementById("userText").innerText = "Hello, " + user.displayName;
+        if (user.photoURL) {
+            document.getElementById("userPhoto").src = user.photoURL;
+            document.getElementById("userPhoto").style.display = "block";
+        }
+        
+        // Close login popup
+        document.getElementById("loginPage").style.display = "none";
+        
+        alert("Login successful! ✅");
+    }
+});
+</script>
+
+
+<script>
+function openMobile(){
+  window.location.href = "mobile.html";
+}
+</script>
+
+
+<script>
+function openFashion(){
+  window.location.href = "fashion-mens.html";
+}
+</script>
+
+
+<script>
+function openOrders(){
+   window.location.href = "orders.html";
+}
+</script>
+
+
+<script>
+function goToSearch(){
+  window.location.href = "search.html";
+}
+</script>
+
+
+<script>
+function openSearchPage(){
+   window.location.href = "search.html";
+}
+</script>
+
+</body>
+</html>

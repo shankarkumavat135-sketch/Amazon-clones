@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Brand Products</title>
+<link rel="stylesheet" href="style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+
+
+<!-- BRAND TITLE -->
+<h2 id="brandTitle" class="brand-title">Loading...</h2>
+
+<!-- PRODUCTS CONTAINER -->
+<div id="brandProducts" class="all-products"></div>
+
+<!-- SCRIPTS -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="products.js"></script>
+<script>
+$(document).ready(function() {
+  // URL से parameters लें
+  const urlParams = new URLSearchParams(window.location.search);
+  const brand = urlParams.get("brand");
+  const category = urlParams.get("category") || "Mobile";
+  
+  // Title set करें
+  document.getElementById("brandTitle").innerText = `${brand.toUpperCase()} - ${category}`;
+  
+  // Flexible filtering - brand field हो या न हो
+  let filteredProducts = products.filter(p => {
+    // Category match
+    if(p.category !== category) return false;
+    
+    // Brand match (case insensitive)
+    if(p.brand) {
+      return p.brand.toLowerCase() === brand.toLowerCase();
+    } else {
+      // Agar brand field nahi hai to सभी Fashion Man products show करो
+      return brand === "all" || brand === "generic";
+    }
+  });
+  
+  // Agar brand specific products nahi मिले तो सभी category के products show करो
+  if(filteredProducts.length === 0) {
+    filteredProducts = products.filter(p => p.category === category);
+  }
+  
+  console.log(`Found ${filteredProducts.length} products for ${brand} in ${category}`);
+  
+  // Products display करें
+  const container = document.getElementById("brandProducts");
+  container.innerHTML = "";
+  
+  if(filteredProducts.length === 0) {
+    container.innerHTML = `
+      <div style="text-align:center; padding:50px; color:#666;">
+        <h3>❌ No products found</h3>
+        <p>No ${brand} products in ${category} category</p>
+        <button onclick="goBack()" style="background:#4facfe;color:white;padding:10px 20px;border:none;border-radius:20px;cursor:pointer;">← Try Another Brand</button>
+      </div>
+    `;
+  } else {
+    filteredProducts.forEach(product => {
+      container.innerHTML += `
+        <a href="product.html?id=${product.id}" style="text-decoration:none;">
+          <div class="product-box">
+            <img src="${product.img}" alt="${product.title}" 
+                 onerror="this.src='https://via.placeholder.com/300x400/ddd/666666?text=No+Image'">
+            <h4>${product.title}</h4>
+            <p class="price">${product.price}</p>
+          </div>
+        </a>
+      `;
+    });
+  }
+});
+
+function goBack() {
+  const urlParams = new URLSearchParams(window.location.search);
+  const category = urlParams.get("category");
+  
+  if(category === "Fashion Man") {
+    window.location.href = "fashion-mens.html";
+  } else {
+    window.location.href = "mobiles.html";
+  }
+}
+</script>
+
+</body>
+</html>

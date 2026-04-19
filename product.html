@@ -1,0 +1,2699 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Product Details</title>
+
+<style>
+/* आपके existing CSS को यहाँ add करें */
+body{
+font-family:Arial;
+padding:20px;
+}
+
+.container{
+display:flex;
+gap:40px;
+}
+
+.product-img{
+width:350px;
+border-radius:8px;
+}
+
+.price{
+font-size:28px;
+color:#B12704;
+margin-top:10px;
+}
+
+button{
+padding:10px 20px;
+margin-top:10px;
+border:none;
+background:#ffd814;
+cursor:pointer;
+border-radius:5px;
+}
+
+.buy{
+background:#ffa41c;
+}
+
+/* NEW SLIDER STYLES */
+.product-image-section {
+  width: 350px;
+}
+
+.main-img {
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.main-img:hover {
+  transform: scale(1.02);
+}
+
+.slider {
+  width: 100%;
+  margin-top: 15px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.slider img {
+  width: 100%;
+  height: 80px;
+  object-fit: cover;
+  cursor: pointer;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  transition: all 0.3s;
+}
+
+.slider img:hover,
+.slider img.active {
+  border: 2px solid #FF9900;
+  box-shadow: 0 4px 12px rgba(255,153,0,0.4);
+}
+
+.middle {
+  flex: 1;
+  min-width: 0;
+}
+
+.description-box {
+  width: 600px;
+  padding: 15px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: #f9f9f9;
+  max-height: 450px;
+  overflow-y: auto;
+}
+
+.description-box h3 {
+  margin-bottom: 10px;
+}
+
+#pfull {
+  white-space: pre-line;
+  line-height: 1.6;
+}
+
+/* FULL SCREEN MODAL */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.9);
+  z-index: 1000;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-img {
+  max-width: 90%;
+  max-height: 90%;
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+
+.close-btn {
+  position: absolute;
+  top: 20px;
+  right: 40px;
+  color: white;
+  font-size: 40px;
+  font-weight: bold;
+  cursor: pointer;
+  z-index: 1001;
+  background: rgba(0,0,0,0.5);
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.3s;
+}
+
+.close-btn:hover {
+  background: #000000;
+  transform: scale(1.1);
+}
+
+.main-img {
+  cursor: zoom-in !important;
+}
+
+/* RELATED PRODUCTS - 5 PRODUCTS PER ROW */
+.related-products {
+  max-width: 1400px;   /* homepage jaisa */
+  margin: 50px auto;
+}
+
+.related-products h2 {
+  display: none !important;  /* WORD HIDE */
+}
+
+/* PRODUCTS GRID */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+}
+
+/* PRODUCT CARD */
+.product-card {
+  background: #ddd;
+  padding: 10px;
+  border-radius: 6px;
+  box-shadow: 0 0 5px rgba(0,0,0,0.2);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* IMAGE */
+.product-card img {
+  width: 100%;
+  height: 180px;   /* homepage jaisa */
+  margin-bottom: 15px;   /* ⭐ GAP yaha se control hoga */
+  object-fit: contain;
+}
+
+/* TITLE */
+.product-card h3 {
+  margin: 5px 0 3px;
+  font-size: 15px;
+  text-align: center;
+  border: none;
+}
+
+/* PRICE */
+.product-card .price {
+  margin: 0;
+  font-size: 17px;
+  margin-top: 5px;   /* ⭐ gap yaha se bhi aayega */
+  font-weight: bold;
+  color: #B12704;
+  border: none;
+}
+
+/* HOVER EFFECT (optional but good) */
+.product-card:hover {
+  transform: scale(1.03);
+  transition: 0.3s;
+}
+
+a {
+  text-decoration: none !important;   /* ⭐ सभी underline हटेंगे */
+  color: inherit;                     /* ⭐ default blue color भी हटेगा */
+}
+
+/* RESPONSIVE */
+@media (max-width: 1200px) {
+  .products-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .products-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .product-card img {
+    height: 140px;
+  }
+}
+
+/* ARROWS FOR MODAL - YE ADD KAREIN */
+.nav-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background:#333;
+  color: #ffffff;
+  border: none;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  font-size: 30px;
+  font-weight: bold;
+  cursor: pointer;
+  z-index: 1002;
+  transition: all 0.3s;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+}
+
+.nav-arrow:hover {
+  background:#333;
+  transform: translateY(-50%) scale(1.1);
+}
+
+.prev-arrow {
+  left: 30px;
+}
+
+.next-arrow {
+  right: 30px;
+}
+
+.image-counter {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255,255,255,0.9);
+  padding: 10px 20px;
+  border-radius: 25px;
+  color: #333;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+</style>
+</head>
+
+<body>
+<div class="container">
+  <!-- PRODUCT IMAGE SECTION WITH SLIDER -->
+  <div class="product-image-section">
+    <img id="pimg" class="main-img product-img" src="" alt="Product Image">
+
+   <!-- FULL SCREEN IMAGE MODAL - UPDATED ⭐ -->
+   <div id="imageModal" class="modal">
+   <span class="close-btn" onclick="closeModal()">&times;</span>
+  
+   <!-- PREV ARROW ⭐ -->
+   <button class="nav-arrow prev-arrow" onclick="changeModalImage(-1)">‹</button>
+  
+   <img id="modalImg" class="modal-img">
+  
+   <!-- NEXT ARROW ⭐ -->
+   <button class="nav-arrow next-arrow" onclick="changeModalImage(1)">›</button>
+  
+   <!-- COUNTER ⭐ -->
+   <div class="image-counter" id="imageCounter">1 / 3</div>
+  </div>
+    
+  <!-- THUMBNAIL SLIDER -->
+  <div id="imageSlider" class="slider"></div>
+  </div>
+
+  <!-- MIDDLE DETAILS -->
+  <div class="middle">
+    <h2 id="ptitle"></h2>
+    <p id="prating"></p>
+    <div id="pprice" class="price"></div>
+    <p id="pdesc"></p>
+
+    <button onclick="addToCart()">Add to Cart</button>
+    <br>
+    <button class="buy" onclick="buyNow()">Buy Now</button>
+  </div>
+
+  <!-- DESCRIPTION BOX -->
+  <div class="description-box">
+    <h3>Product Details</h3>
+    <p id="pfull"></p>
+  </div>
+
+
+
+</div>
+
+
+  
+
+  
+<script>
+  
+const products = {
+    
+    // आपके सभी products यहाँ same रहेंगे...
+
+1:{
+title:"Mobile Phone",
+price:"₹12999",
+rating:"⭐ 4.2 (464 ratings)",
+desc:"Liquid silicon case with camera protection.",
+full:`This mobile phone comes with a powerful processor,long battery life,
+and a high-quality camera.
+
+It is suitable for gaming, photography, and daily use.
+
+Condition: Brand new and durable.`,
+
+img:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9",
+
+images:[
+"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9",
+"https://images.unsplash.com/photo-1512499617640-c2f999098c01",
+"https://images.unsplash.com/photo-1510557880182-3c5dce4be6c4"
+]
+
+},
+
+2:{
+title:"Laptop",
+price:"₹45999",
+rating:"⭐ 4.5 (1200 ratings)",
+desc:"Noise cancelling wireless headphones.",
+full:`Package Dimensions: 37.79 x 28.7 x 8.4 cm; 1.24 kg
+Date First Available: 3 March 2026
+Manufacturer: Apple
+ASIN: B0GR1JFTPR
+Item model number: MDH74HN/A
+Country of Origin: China
+Manufacturer: Apple, Apple Inc, One Apple Park Way,
+Cupertino, CA 95014, USA. or Apple India Private Limited 13th Floor,
+Prestige Minsk Square, Municipal No. 6, Cubbon Road, Bengaluru, 
+Karnataka - 560001, India
+Packer: Not Applicable for Apple (Always)
+Importer: (If applicable) Apple India Private Limited 13th Floor,
+Prestige Minsk Square, Municipal No. 6, Cubbon Road, Bengaluru, 
+Karnataka - 560001, India
+Item Weight: 1 kg 240 g
+Net Quantity: 1 Count
+Included Components: 13-inch MacBook Air, USB-C Power Adapter, 
+USB-C to MagSafe 3 Cable (2m)`,
+img:"https://images.unsplash.com/photo-1517336714731-489689fd1ca8",
+
+images:[
+"https://images.unsplash.com/photo-1517336714731-489689fd1ca8",  
+"https://i.ibb.co/k2jvx3WF/jjj.jpg",
+"https://i.ibb.co/nMGwfDvP/jkb.jpg",
+"https://i.ibb.co/S7MB4wbJ/hhh.jpg",
+"https://i.ibb.co/gL3yCrpk/kk.jpg",
+]
+
+},
+
+3:{
+title:"Headphones",
+price:"₹1499",
+rating:"⭐ 4.3 (980 ratings)",
+desc:"RGB gaming mouse for PC.",
+full:`Top highlights
+Brand:Cosmic Byte
+Colour:Black
+Ear Placement:Over Ear
+Form Factor:Over Ear
+Impedance:32 Ohms
+Noise Control:Sound Isolation
+Dual Mode Connectivity: Seamlessly switch between 2.4Ghz
+wireless and Bluetooth for versatile use across devices.
+
+Ultra-Low Latency: Enjoy lag-free audio with a 20ms latency, 
+perfect for gaming and real-time communication.
+Extended Battery Life: Up to 40 hours of battery life ensures 
+uninterrupted use, whether you're gaming, working, or on the go.
+
+Enhanced Audio Quality: The 50mm driver delivers deep bass 
+and clear highs, providing an immersive audio experience.
+Comfortable Design: Breathable fabric cushions and an 
+ergonomic design make for comfortable, extended wear.`,
+img:"https://i.ibb.co/wZCVW4Tj/black-headphone.jpg",
+images:[
+  "https://i.ibb.co/wZCVW4Tj/black-headphone.jpg",
+  "https://i.ibb.co/nM6yLbHt/mm.jpg",
+  "https://i.ibb.co/27g4ZVfb/ll.jpg",
+  "https://i.ibb.co/MD9ZH5yq/jj.jpg",
+  "https://i.ibb.co/XfW6jFBG/hh.jpg",
+  "https://i.ibb.co/jkk7mL7w/kk.jpg",
+],
+},
+
+4:{
+title:"Smart Watch",
+price:"₹1999",
+rating:"⭐ 4.1 (320 ratings)",
+desc:"Adjustable aluminium laptop stand.",
+full:`Top highlights
+Operating System: AsteroidOS
+Memory Storage Capacity: 128 MB
+Special Feature: Activity Tracker, Music Player, Notifications,
+                 Phone Call, Weather Forecast 
+Battery Capacity: 900 Milliamp Hours
+Connectivity Technology: Bluetooth
+Battery Cell Composition: Lithium Polymer
+
+【900mAh Battery, 60 Days+ Standby 】 LIGE TX3 smart watch is
+equipped with 900mAh large capacity battery, redefining smart
+
+life with long battery life: 60 days + long standby time, 
+high efficiency working time up to 30 days +, only 3 hours to
+quickly fill up, bring you lasting power at any time.`,
+img:"https://i.ibb.co/gkMvBPR/smart-watch.jpg",
+images:[
+  "https://i.ibb.co/gkMvBPR/smart-watch.jpg",
+  "https://i.ibb.co/Q7bTqjDP/l.jpg",
+  "https://i.ibb.co/TMpBzmZ9/vv.jpg",
+  "https://i.ibb.co/k6X4nkM7/nn.jpg",
+  "https://i.ibb.co/0N9gfyk/bb.jpg",
+  "https://i.ibb.co/DHnvYVtj/mm.jpg",
+],
+},
+
+5:{
+title:"Shoes",
+price:"₹2999",
+rating:"⭐ 4.0 (210 ratings)",
+desc:"Full size USB keyboard.",
+full:`Top highlights
+High Quality Digital Painting for a mesmerizing visual experience
+Premium Decor - Pur BBYe Cotton Canvas tinted in Matte Earthly 
+Colours Canvas is mounted on sturdy imported wooden frames
+
+Additional details
+Adorn the walls of your living space with this exquisitely made, 
+asethetically pleasing, and visually stimulating framed wall art. 
+The art is imganative and captivating. The frames are made of 
+wood and will breathe a new life in the walls of your room. A 
+one stop-shop for home decor.`,
+img:"https://images.unsplash.com/photo-1585386959984-a4155224a1ad",
+images:[
+  "https://images.unsplash.com/photo-1585386959984-a4155224a1ad",
+  "https://i.ibb.co/N6NkHGvT/llmmk.jpg",
+  "https://i.ibb.co/B2K11KXR/komnk.jpg",
+  "https://i.ibb.co/pjP116JW/mknjh.jpg",
+],
+},
+
+6:{
+title:"Smart Watch",
+price:"₹2499",
+rating:"⭐ 4.5 (524 ratings)",
+desc:"calling smart watch, 2days battery ",
+full:`Top highlights
+Compatible with Samsung Gear Sport SM-R600 / Samsung
+Gear S2 Classic / Samsung Galaxy Watch Active (40mm) 
+/ Huawei Watch 2/ 2 Pro / Huami Amazfit BIP / Huami 
+Amazfit GTR 42mm / Fossil Q Gazer
+
+All watch bands made of premium silicone rubber,skin-
+friendly and Swim-ready water resistance,anti-allergic
+and no fading.
+
+Easy to install and quick release spring bars,it can 
+be taken on and off in seconds, no tools needed.
+
+Customize your look.Make the Galaxy watch your own by
+swapping out this 20mm band and customising the watch 
+face with striking designs.
+
+We assure you the best quality by offering 1 month 
+warranty,if you receive defective goods in any way,
+please feel free to let us assist you`,
+img:"https://images.unsplash.com/photo-1523275335684-37898b6baf30",
+images:[
+  "https://images.unsplash.com/photo-1523275335684-37898b6baf30",
+  "https://i.ibb.co/99bMdVwH/hjhjb.jpg",
+  "https://i.ibb.co/HfpLBT8v/mknknk.jpg",
+  "https://i.ibb.co/99DK5H0M/jkljkl-nl.jpg",
+],
+},
+
+7:{
+title:"Smart Watch",
+price:"₹2499",
+rating:"⭐ 4.5 (524 ratings)",
+desc:"calling smart watch, 2days battery ",
+full:`Top highlights
+Compatible with Samsung Gear Sport SM-R600 / Samsung
+Gear S2 Classic / Samsung Galaxy Watch Active (40mm) 
+/ Huawei Watch 2/ 2 Pro / Huami Amazfit BIP / Huami 
+Amazfit GTR 42mm / Fossil Q Gazer
+
+All watch bands made of premium silicone rubber,skin-
+friendly and Swim-ready water resistance,anti-allergic
+and no fading.
+
+Easy to install and quick release spring bars,it can 
+be taken on and off in seconds, no tools needed.
+
+Customize your look.Make the Galaxy watch your own by
+swapping out this 20mm band and customising the watch 
+face with striking designs.
+
+We assure you the best quality by offering 1 month 
+warranty,if you receive defective goods in any way,
+please feel free to let us assist you`,
+img:"https://images.unsplash.com/photo-1523275335684-37898b6baf30",
+images:[
+  "https://images.unsplash.com/photo-1523275335684-37898b6baf30",
+  "https://i.ibb.co/99bMdVwH/hjhjb.jpg",
+  "https://i.ibb.co/HfpLBT8v/mknknk.jpg",
+  "https://i.ibb.co/99DK5H0M/jkljkl-nl.jpg",
+],
+},
+
+8:{
+title:"Smart Watch",
+price:"₹2499",
+rating:"⭐ 4.5 (524 ratings)",
+desc:"calling smart watch, 2days battery ",
+full:`Top highlights
+Compatible with Samsung Gear Sport SM-R600 / Samsung
+Gear S2 Classic / Samsung Galaxy Watch Active (40mm) 
+/ Huawei Watch 2/ 2 Pro / Huami Amazfit BIP / Huami 
+Amazfit GTR 42mm / Fossil Q Gazer
+
+All watch bands made of premium silicone rubber,skin-
+friendly and Swim-ready water resistance,anti-allergic
+and no fading.
+
+Easy to install and quick release spring bars,it can 
+be taken on and off in seconds, no tools needed.
+
+Customize your look.Make the Galaxy watch your own by
+swapping out this 20mm band and customising the watch 
+face with striking designs.
+
+We assure you the best quality by offering 1 month 
+warranty,if you receive defective goods in any way,
+please feel free to let us assist you`,
+img:"https://images.unsplash.com/photo-1523275335684-37898b6baf30",
+images:[
+  "https://images.unsplash.com/photo-1523275335684-37898b6baf30",
+  "https://i.ibb.co/99bMdVwH/hjhjb.jpg",
+  "https://i.ibb.co/HfpLBT8v/mknknk.jpg",
+  "https://i.ibb.co/99DK5H0M/jkljkl-nl.jpg",
+],
+},
+
+9:{
+title:"Headphone",
+price:"₹4999",
+rating:"⭐ 4.7 (504 ratings)",
+desc:"headphone color is white, battery power is 2days with out charging ",
+full:`the headphone color is white,the hevy material,
+the sound quality of these headphone is excellent.
+
+the company that makes this product is named apple.
+this headphone is waterproof. the battery of these 
+headphone lasts for three to four days.
+
+once you connect this headphone to bluetooth, you 
+can listen to whateever you want.`,
+img:"https://i.ibb.co/8L4cqVSJ/bjbjbbj.jpg",
+images:[
+  "https://i.ibb.co/8L4cqVSJ/bjbjbbj.jpg",
+  "https://i.ibb.co/NnkrFsgH/sjdko.jpg",
+  "https://i.ibb.co/9kq5cyQt/vbhhnj.jpg",
+  "https://i.ibb.co/M5nKd0tJ/vshhhx.jpg",
+  "https://i.ibb.co/8Dpj8s52/fkglvo.jpg",
+  "https://i.ibb.co/NgDkZPrX/fhcnvjg.jpg",
+],
+},
+
+10:{
+title:"Oppo A15 pro-max",
+price:"₹9999",
+rating:"⭐ 4.8 (1520 ratings)",
+desc:"the color of the oppo phone is silver,",
+full:`Brand: OPPO
+Operating System: Android 14
+RAM Memory Installed Size: 8 GB
+CPU Model: Mediatek Dimensity 6300
+Memory Storage Capacity: 256 GB
+Screen Size: 6.57 Inches
+Ultra-Bright, Eye-Caring Display: Enjoy a 6.57" AMOLED 
+flexible display with 93% screen-to-body ratio, 120Hz 
+adaptive refresh rate, and 1400-nit peak brightness—the 
+brightest in its class for clear outdoor visibility 
+even under harsh sunlight. Equipped eye-care technologies, 
+including hardware-level low blue light, natural-like 
+light simulation, delivers immersive clarity while 
+protecting your eyes all day.`,
+img:"https://i.ibb.co/6R1NP1s1/hhvhbnjg.jpg",
+images:[
+  "https://i.ibb.co/6R1NP1s1/hhvhbnjg.jpg",
+  "https://i.ibb.co/r28cjXSJ/hjbko.jpg",
+  "https://i.ibb.co/9HKg470m/komko.jpg",
+  "https://i.ibb.co/XZLMJBhH/mnkjh.jpg",
+  "https://i.ibb.co/9HMgNx2P/njhjm.jpg",
+  "https://i.ibb.co/0RBMJ7Jx/vhbnjo.jpg",
+],
+},
+
+11:{
+title:"Drone & camera",
+price:"₹1999",
+rating:"⭐ 4.8 (20001 ratings)",
+desc:"the color of the Drone is white,",
+full:`Brand: Generic
+Model Name: Drone with Dual 4K Camera
+Colour: Multicolor
+Connectivity Technology: USB
+Item Weight: 400 Grams
+Product Dimensions: 12.5L x 20W x 5.5H Centimeters
+★【Real-time Image Transmission and HD Photography】
+This small drone is equipped with an HD 1080P camera
+to capture stunning photos and videos with high 
+quality and frame rate. The camera angle can be 
+adjusted remotely up to 90 degrees. Combined with the 
+upgraded hover system and optical flow positioning 
+technology, the camera drone is more stable when 
+shooting. Wi-Fi real-time transmission enables quickly 
+sharing happy moments with family and friends.`,
+img:"https://i.ibb.co/5gBnxK6X/hjnkhk.jpg",
+images:[
+  "https://i.ibb.co/5gBnxK6X/hjnkhk.jpg",
+  "https://i.ibb.co/JRHzDzs1/bghfhn.jpg",
+  "https://i.ibb.co/TDFd34Qc/cgfhhh.jpg",
+  "https://i.ibb.co/gZ8cTg5F/dgcgbvg.jpg",
+  "https://i.ibb.co/XqRVSCk/efggvh.jpg",
+  "https://i.ibb.co/TBWY8g0s/njbgn.jpg",
+],
+},
+
+12:{
+title:"Singer Guitar",
+price:"₹5499",
+rating:"⭐ 4.9 (1058 ratings)",
+desc:"the guitar is very heavy",
+full:`Brand: boAt
+Colour: Active Black
+Ear Placement: In Ear
+Form Factor: In Ear
+Impedance: 16 Ohms
+Noise Control: Sound Isolation
+Playback- Leave all charging worries at bay as the 
+Rockerz 255 Pro+ comes with a humongous battery back 
+up of 60 Hours
+ASAP Charge- With a few minutes of ASAP Charge you 
+can get upto 10 hours of audio time by charging 
+them for only 10 mins
+Drivers- The unbeatable boAt signature sound shines 
+through no matter what are you playing courtesy its 
+10mm drivers
+IP Rating- Rockerz 255 Pro+ are perfect for the 
+outdoors and daily workout as they are IPX7 rated`,
+img:"https://i.ibb.co/609hG7w1/Guitar.jpg",
+images:[
+  "https://i.ibb.co/609hG7w1/Guitar.jpg",
+  "https://i.ibb.co/nNtWLpCB/hjhkbm.jpg",
+  "https://i.ibb.co/F4177cV5/fdyfhdh.jpg",
+  "https://i.ibb.co/6cXK5Fpm/hjnmkbkbj.jpg",
+  "https://i.ibb.co/8LMvDzRq/bhhghbnj.jpg",
+],
+},
+
+13:{
+title:"Iphone Earbuds",
+price:"₹799",
+rating:"⭐ 3.4 (452 ratings)",
+desc:"the earbuds color is white",
+full:`Brand: PRISHA ENTERPRISES WORLD
+Colour: White
+Ear Placement: In Ear
+Form Factor: In Ear
+Impedance: 32 Ohms
+Noise Control: Active Noise Cancellation
+ACTIVE NOISE CANCELLATION: Features 100% ANC technology 
+that effectively blocks out ambient noise for an 
+immersive listening experience in any environment
+WIRELESS CONNECTIVITY: Bluetooth-enabled earphones 
+provide seamless wireless connection to your devices for 
+tangle-free convenience and freedom of movement
+CHARGING CASE INCLUDED: Comes with a compact charging 
+case that protects your earbuds and provides additional 
+sssbattery life for extended use throughout the day`,
+img:"https://i.ibb.co/Lz08ggyy/Earbuds.jpg",
+images:[
+  "https://i.ibb.co/Lz08ggyy/Earbuds.jpg",
+  "https://i.ibb.co/ymdh7ThV/j.jpg",
+  "https://i.ibb.co/cXFjpqpn/mm.jpg",
+  "https://i.ibb.co/hFnqRhzL/rr.jpg",
+  "https://i.ibb.co/7N82Ff0g/q.jpg",
+],
+},
+
+14:{
+title:"Santiago Cowboy Boots in Beige",
+price:"₹999",
+rating:"⭐ 5.6 (7284 ratings)",
+full:`Material type Faux Leather: Closure type Zip
+Heel type Block Heel: Water resistance level Not 
+Water Resistant
+Sole material Thermoplastic Elastomers: Style 
+Cowboy Boots
+
+About this item
+Upper Material: Faux Leather
+Sole : TPR
+Quality :Exports Quality
+Life Style : New Look, flat heel , Fashionable, Stylish
+& Trendy Look Casual, Party wear
+
+Description
+men’s vegan leather, cuban heeled, cowboy ankle boots 
+with top stitching detail and inside zip. Fabric lining 
+and memory foam insock for ultimate comfort.`,
+img:"https://i.ibb.co/210bBsXy/Boots.jpg",
+images:[
+  "https://i.ibb.co/210bBsXy/Boots.jpg",
+  "https://i.ibb.co/MDKQnfrt/ghghb.jpg",
+  "https://i.ibb.co/G34J97VQ/lkpokk.jpg",
+  "https://i.ibb.co/bg42YY2b/ghbhhgh.jpg",
+  "https://i.ibb.co/JWSXtRnx/mkjhj.jpg",
+  "https://i.ibb.co/Q3KdKLZ5/uijhknbjh.jpg",
+],
+},
+
+15:{
+title:"Freezer",
+price:"₹24999",
+rating:"⭐ 5.6 (7283 ratings)",
+full:`The Panasonic 584 L Frost Free Side By Side Refrigerator 
+Dark Grey Steel (NR-BS60MHX1) is designed to cater to the 
+needs of large families, offering a substantial 584 L capacity. 
+This side-by-side door refrigerator features frost-free 
+defrosting, eliminating the hassle of manual defrosting. The 
+toughened glass shelves are robust, providing a reliable storage 
+solution. With a built-in stabiliser, you can be assured of its 
+consistent performance, even with voltage fluctuations. Its 
+non-inverter compressor ensures efficient cooling. The dark grey 
+steel finish adds a touch of modern elegance to your kitchen. 
+While it holds a 1 Star energy rating, its stabiliser enhances 
+its durability. The dimensions of 895 x 745 x 1800 mm make it a 
+spacious yet manageable addition to your home. Benefit from 
+peace of mind with a 1-year manufacturer comprehensive warranty 
+and a 10-year compressor warranty from Panasonic. Consider 
+exploring options on Bajaj Finserv or visit a partner store to 
+make your purchase, and avail the benefits of Easy EMIs.`,
+img:"https://i.ibb.co/tww36Xy0/Freezer.jpg",
+images:[
+  "https://i.ibb.co/tww36Xy0/Freezer.jpg",
+  "https://i.ibb.co/gZHw3KJ7/hjjnkmjc.jpg",
+  "https://i.ibb.co/RkN8Npy0/fhdcbcjxdhc.jpg",
+  "https://i.ibb.co/zHs0WnPq/mkfhvb.jpg",
+],
+},
+
+16:{
+title:"Iphone Ipad",
+price:"₹499999",
+rating:"⭐ 5.7 (723 ratings)",
+full:`Brand :  Apple
+
+Model Name : 11-inch iPad Pro (M4, 2024)
+
+Screen Size : 11 Inches
+
+Display Resolution Maximum : 2420 x 1668 Pixels
+
+Operating System : iOS
+
+Colour : Silver
+
+WHY IPAD PRO — iPad Pro is the ultimate iPad experience
+in an impossibly thin and light design. Featuring the 
+breakthrough Ultra Retina XDR display, outrageous performance
+from the M4 chip, superfast wireless connectivity and 
+compatibility with Apple Pencil Pro. Plus powerful productivity
+features in iPadOS.
+
+[28.22 cm (11″)/33.02 cm (13″)] ULTRA RETINA XDR DISPLAY
+— Ultra Retina XDR delivers extreme brightness and 
+contrast and exceptional colour accuracy and features
+advanced technologies like ProMotion, P3 wide colour
+and True Tone. Plus a nano-texture display glass option
+is available in 1TB and 2TB configurations.
+
+PERFORMANCE AND STORAGE — Up to 10-core CPU in the M4
+chip delivers powerful performance, while the 10‑core
+GPU provides blazing-fast graphics. And with all-day
+battery life, you can do anything you imagine on iPad
+Pro. Up to 2TB of storage means you can store everything
+from apps to large files like 4K video.
+
+IPADOS + APPS — iPadOS makes iPad more productive, 
+intuitive and versatile. With iPadOS, run multiple apps
+at once, use Apple Pencil to write in any text field with
+Scribble, and edit and share photos. Stage Manager makes
+multitasking easy with resizable, overlapping apps and
+external display support. iPad Pro comes with essential 
+apps like Safari, Messages and Keynote, with over a million
+more apps available on the App Store.
+
+APPLE PENCIL AND MAGIC KEYBOARD FOR IPAD PRO — Apple Pencil
+Pro transforms iPad Pro into an immersive drawing canvas 
+and the world’s best note‑taking device. Apple Pencil 
+(USB-C) is also compatible with iPad Pro. Magic Keyboard 
+for iPad Pro features a thin and light design, a great 
+typing experience and a built‑in glass trackpad with haptic
+feedback, while doubling as a protective cover for iPad.
+
+ADVANCED CAMERAS — iPad Pro features a landscape 12MP Ultra
+Wide front camera that supports Centre Stage for video 
+conferencing or epic Portrait mode selfies. The 12MP Wide
+back camera with adaptive True Tone flash is great for 
+capturing photos or 4K video with ProRes support. Four 
+studio-quality microphones and a four-speaker audio system
+provide rich audio. And AR experiences are enhanced with
+the LiDAR Scanner to capture a depth map of any space.
+
+CONNECTIVITY — Wi-Fi 6E gives you fast wireless connections.
+* Work from almost anywhere with quick transfers of photos, 
+documents and large video files. Connect to external displays, 
+drives and more using the USB-C connector with support for 
+Thunderbolt / USB 4.
+
+UNLOCK WITH FACE ID — Unlock your iPad Pro, sign in to apps 
+and more — all with just a glance.*
+
+LEGAL DISCLAIMERS — This is a summary of the main product 
+features. See below to learn more.`,
+img:"https://i.ibb.co/wh04cgqy/ipad.jpg",
+images:[
+  "https://i.ibb.co/wh04cgqy/ipad.jpg",
+  "https://i.ibb.co/qFWVbPbc/dfdfd.jpg",
+  "https://i.ibb.co/0Vff71gp/bnbnbn.jpg",
+  "https://i.ibb.co/zhxSp2d4/cbcbcb.jpg",
+  "https://i.ibb.co/k2D3Bs6M/fgfgfg.jpg",
+  "https://i.ibb.co/RpbnDD2T/erere.jpg",
+],
+},
+
+17:{
+title:"Remote Control Car",
+price:"₹999",
+rating:"⭐ 7.5 (8546 ratings)",
+full:`The RC car is equipped with a high-performance 
+4-wheel drive system, powerful carbon brushed motor, 
+and lithium-ion battery, allowing for maximum speed 
+of 45 km/h, responsive and stable steering, smooth 
+handling, and great off-road capabilities. Suitable 
+for professional level hobbyists, ages 8 and up.
+
+Durable design that is splashproof and equipped with 
+adjustable suspension and shock absorbers, all-terrain 
+tires, and a long range transmitter and rechargable 
+battery pack, it can handle off-road use and has a long 
+run time( 20min) . Additionally, it comes with 2.4GHz 
+radio control for responsive and stable steering, making 
+it suitable for all skill levels.
+
+Durable and efficient transmission with metal gears and 
+metal differential that distribute power to achieve a 
+perfect 4X4, with the 5.5MM diameter axle and M4 nuts 
+contributing to the smooth effect of 16 ball bearings 
+which reduces power loss
+
+Reinforced Chassis made of strong enough material to 
+withstand impact and with F/R zinc metal reinforced sheet 
+and adjustable pull rod of the same material as the chassis, 
+with the 2.1kgf.cm in torque force 3-wire servo, it is 
+sufficient for various terrains. Battery casing is equipped 
+with flame-retardant materials for added safety.
+
+Driving quality is enhanced by the tire (Pre-mounted sponge 
+inserted) and oil-filled absorbers which greatly reduce the 
+shaking of the truck when driving at high speed. Able to 
+calmly deal with all kinds of jumps and stick to the ground
+firmly.
+
+Excellent performance for big jumps, popping wheeli,e and 
+back flipping stunts, with a 7.4V 1300 mAh 25C rechargeable 
+Lithium battery and brushless motor capable of reaching 
+speeds of 45 kph for adults (speed measured by GPS)
+
+Fully hobby grade and upgradeable, 390 carbon brushed , 
+4 pole high-torque motor with metal heatsink and independent 
+receiver and 30A ESC.`,
+img:"https://i.ibb.co/Rdw0gYX/car.jpg",
+images:[
+  "https://i.ibb.co/Rdw0gYX/car.jpg",
+  "https://i.ibb.co/cSG2q1WG/drhdfh.jpg",
+  "https://i.ibb.co/hx41pdPm/fgjthhdrgs.jpg",
+  "https://i.ibb.co/ZRXt42vw/ghffgfg.jpg",
+  "https://i.ibb.co/ksDM3R6Y/sghdfhdfg.jpg",
+  "https://i.ibb.co/G4C2cHKT/fhdfgsfs.jpg",
+],
+},
+
+18:{
+title:"Lights",
+price:"₹499",
+rating:"⭐ 5.5 (6263 ratings)",
+full:`Colour : USB Powered 8 - Mode (Cool White) and multicolor
+
+Brand : XERGY
+
+Indoor/Outdoor Usage : Indoor, Outdoor
+
+Special Feature : Adjustable, Colour Changing, 
+                  Energy Efficient, Remote Controlled,
+                  Timer and waterproof
+
+Light Source Type : LED
+
+Power Source : Corded Electric
+
+<br>8 MODE CHANGING : You can choose from eight modes 
+including combination, in wave, sequential, sol glo, 
+chasing/flash, slow fade, twinkle/flash and steady on. 
+It can meet the lighting requirements in most cases, 
+at the same time, we also have timing functions<br><br>
+
+<br>EASY TO SHAPE : The wire is flexible, These mini 
+lights can be easily twisted into any shape you desire 
+and wrapped in many places to make your living space 
+more cozy. Reel in the wire lights to keep it tidy for 
+next use<br><br>
+
+<br>WARRANTY: We provide 6 months warranty<br>; <br>RF 
+REMOTE CONTROLLER : Straight remote control distance 
+can support up to 15 meters, point the remote at the 
+fairy lights, turn on the lights and pick a mode you 
+most like, then enjoy it<br><br>
+
+<br>FIREFLY LIGHT WITH USB : Get rid of the distress 
+of the battery, let you decorate your space anytime, 
+anywhere, you can use the phone charger, power bank, 
+computer USB port. Any port that can power USB Port<br><br>
+
+Material Type: Others
+
+16FT FLEXIBLE STRING LIGHTS: The set of 50 LED bulbs 
+attached to the wire rope creates a festive and playful 
+atmosphere that is perfect for decorating Backyard, 
+Diwali, Wedding, Patio, Deck, Porch, Cafe, Festivals 
+and Birthday Party and More
+
+IDEAL FOR INDOOR & OUTDOOR DÉCOR: String lights can be 
+used in a variety of indoor and outdoor settings. They 
+offer just enough light to create a beautiful and inviting 
+atmosphere without overpowering the space, and add a 
+festive touch to any occasion.
+
+USB SOCKET DESIGN: the USB socket design offers a great 
+combination of flexibility, convenience, and sustainability 
+for your fairy string lights. A great advantage of USB 
+socket design is that you can use this with any device a 
+range of devices like power banks, computers, wall chargers, 
+and car chargers means that you don't have to worry about 
+constantly replacing batteries, which can be both time-
+consuming and expensive.
+
+WATERPROOF WITH SHATTERPROOF BULBS: multi color string 
+lights made of thicker flexible cord, and durable led bulbs, 
+with an IP65 waterproof design, are a great choice for 
+year-round outdoor and indoor use. The thicker cord make 
+these string lights more durable and able to withstand wear 
+and tear from outdoor elements such as wind, rain, and heat.
+
+PREMIUM MATERIAL FLEXIBLE LIGHT: The premium material double
+ wire used in these lights is thin, which makes it easy to 
+ shape and mold the lights around plants, bottles, signs, 
+ furniture, and more, to highlight different scenes and create 
+ a personalized and unique look.
+
+MULTI COLOR FAIRY STRING LIGHT: multi color string lights 
+are a fun and creative way to enhance the ambiance of any 
+setting or event. They can definitely add a cozy and charming 
+atmosphere to any occasion or space. Whether you're looking 
+to create a romantic setting for Valentine's Day or add some 
+festive flair to your home during the holiday season, these 
+lights can be a great way to achieve your desired effect.`,
+img:"https://i.ibb.co/8D61vN0Z/lights.jpg",
+images:[
+  "https://i.ibb.co/8D61vN0Z/lights.jpg",
+  "https://i.ibb.co/XdtB7TF/mnknjhm.jpg",
+  "https://i.ibb.co/XkKJbjmS/kmnjhu.jpg",
+  "https://i.ibb.co/KdhxvPD/jhbnghv.jpg",
+  "https://i.ibb.co/TxfbdPH2/hughbjh.jpg",
+  "https://i.ibb.co/jkD12xJ0/fgcvbnhg.jpg",
+],
+},
+
+19:{
+title:"Vivo V40 Lite",
+price:"₹35999",
+rating:"⭐ 4.5 (5626 ratings)",
+full:`model : VIVO V40 lite 
+Color : Dynamic Black, Titanium Silver, Dreamy Violet
+Screen : 6.67″ (16.94 cm)
+Camera : Front 32 MP, Rear 50 MP + 2 MP
+Battery Capacity : 5000mAh (3.91V)
+Charging Power : 80W
+RAM : 8 GB + 256 GB/12 GB + 512 GB
+RAM Type : LPDDR4X
+RAM Capacity : 8 GB/12 GB 
+Weight : 188 (Dynamic Black), 190 (Titanium Silver, Dreamy Violet)
+Back Cover Material :  Plastic
+Dimensions  :  163.23 × 75.93 × 7.79 (Dynamic Black), 
+               163.23 × 75.93 × 7.95 (Titanium Silver, Dreamy Violet)
+Scene Mode : Front: Night, Portrait, Photo, Video, Live Photo
+Rear : Night, Portrait, Photo, Video, 50 MP, Pano, Documents, 
+Slo-mo, Time-lapse, Pro, Dual View, Live Photo  
+1. This product uses vivo’s self-developed color changing 
+process. The back cover will change color from Titanium 
+Silver to Titanium Green under UV light, and it can return 
+to its original color in one minute.
+
+2. Please note that the actual product’s color scheme may 
+differ from the reference pictures, as the pictures provided 
+are actual photographs and should be used for reference only. 
+The Titanium Silver edition and Dreamy Violet edition are 
+7.95 mm slim and each weighs 190g, while the Emerald Green 
+edition and Dynamic Black edition are 7.79 mm and each weighs 
+188g.
+
+3. Actual dimensions and weight may vary due to processes 
+variations, measurement methods, material supplies, and 
+production batches.
+4. This product is equipped with a vivo standard charger 
+which supports a charging power of up to 80W. The actual 
+charging power is dynamically adjusted as the scene changes, 
+and subject to actual use.
+
+5. According to tests by vivo laboratories, the battery 
+retains at least 80% of its capacity after 1600 complete 
+charge cycles. These tests simulate daily user habits 
+(charging and discharging once a day) and indicate that 
+1600 cycles equal approximately 4 years of usage. The above 
+data was provided by vivo’s lab according to tests conducted 
+in a simulated environment, with ambient and battery 
+temperatures of 23°C ± 2°C for a full charge and discharge. 
+Actual results may vary due to differences in test equipment, 
+the test environment, as well as personal usage patterns 
+and habits.
+
+6. The battery features single cell design. Typical capacity: 
+5000 mAh (3.91V). Typical energy: 19.55 Wh. Rated capacity: 
+4900 mAh (3.91V). Rated energy: 19.16 Wh.
+
+7. The battery life data comes from vivo laboratory, which 
+is a theoretical value in a single scenario when the battery 
+is fully charged.
+
+8. “Sleep standby optimization” means that the model can 
+identify the sleeping hours of the user to freeze idle apps 
+and limit the frequent switching of networks to reduce system 
+power consumption.
+
+9. “4-Year Smooth Experience” means that this model has 
+undergone comprehensive technical optimizations in software 
+and hardware and has passed the vivo laboratory’s 4-Year 
+smoothness test. However, the 4-Year smooth experience does 
+not equate to an absolute lack of latency. Variations in 
+network conditions and individual usage habits may result 
+in different actual experiences.
+
+10. The test score of V40 Lite 5G is derived from vivo 
+laboratory tests, using AnTuTu Benchmark V10. The test 
+model was the 8 GB + 256 GB edition of V40 Lite 5G, and 
+scores for other memory editions may vary slightly.
+
+11. Extended RAM: 8 GB / 12 GB extended RAM is realized 
+by software.
+
+12. RAM Saver: When a large number of apps are running 
+in the background, it can save up to 600 MB of memory 
+space. The actual amount of space that can be saved is 
+dynamically adjusted as the scene changes, and subject to 
+actual use.
+
+13. App Retainer: The App Retainer only works when the 
+apps are in the background and have not been manually 
+exited. It currently only applies to over 100 apps on 
+the vivo trustlist.
+
+14. This product is not intended for medical use.
+
+15. 120 Hz may not be supported for some apps or 
+interfaces due to compatibility.
+
+16. The pixel value may vary in different camera modes 
+and is subject to actual usage.
+
+17. This product has been tested under controlled 
+laboratory conditions and is rated as IP64 under IEC 
+standard 60529. The dust and water resistance is not 
+permanent and may be reduced due to daily use. Please 
+avoid damage caused by liquid ingress.
+
+18. This product has been tested under controlled 
+laboratory conditions. Since the phone contains precision 
+components, please make sure not to bump or drop the phone 
+during use. Any artificially caused damage to the device is 
+not covered by the warranty.
+
+19. The availability of some service items depends on the 
+actual conditions of the service center. For details, please 
+contact your local vivo service center.
+
+20. The definition of the initial sale period varies by 
+market, and the specific interpretation rights belong to 
+the local area.
+
+21. The battery will have a battery capacity retention 
+rate of more than 80% after 4 years of use according to 
+Lab simulation of the user’s daily behaviour (full charging
+-discharging once a day).Actual performance may vary due to 
+factors such as test equipment, test environment, and 
+personal usage habits.  `,
+img:"https://i.ibb.co/xK9SQzsB/vivo-v40.jpg",
+images:[
+  "https://i.ibb.co/xK9SQzsB/vivo-v40.jpg",
+  "https://i.ibb.co/84D6dWPP/Whats-App-Image-2026-04-06-at-03-32-32-1.jpg",
+  "https://i.ibb.co/pBKDzpBC/hjnhjb.jpg",
+  "https://i.ibb.co/bjWJ9dYD/jknmhjb.jpg",
+  "https://i.ibb.co/CpGh71CY/lkmjkn.jpg",
+  "https://i.ibb.co/99rt8qrS/lknjhgvh.jpg",
+],
+},
+
+20:{
+title:"Vivo",
+price:"₹21999",
+rating:"⭐ 6.2 (5124 ratings)",
+full:`Brand : vivo
+
+Operating System : OriginOS 6
+
+RAM Memory Installed Size : 12 GB
+Memory Storage Capacity : 256 GB
+Screen Size : 6.31 Inches
+Resolution : 1216 x 2640
+
+1. [Main Camera]: 200MP ZEISS Super Main Camera (HPB 
+customized sensor) | 1/1.4" sensor | f/1.68 | OIS | 
+16-in-1 pixel binning for better low-light | ZEISS T* 
+coating + Super Blue Glass | Optical Precision 
+Calibration for edge-to-edge sharpness | 50MP Ultra-
+Wide Camera | JN1 sensor | f/2.0 | Autofocus | 50MP 
+ZEISS Periscope Telephoto Camera | LYT-602 (IMX885) | 
+1/1.95" | f/2.57 | Periscope design | Up to 20× 
+telephoto macro | 11.9% better sensitivity vs IMX882 
+(SNR10) | VCS color accuracy improvement | Front Camera 
+- 50MP ZEISS Ultra-Wide Camera | 92° FOV | f/2.0 
+| Autofocus
+
+2. [Display]: 16.04cm (6.31”) AMOLED flat screen | 
+1216 × 2640 resolution | 460 PPI | LTPO 8T panel | 
+2160 Hz PWM + Global DC dimming | Local peak brightness 
+4500 nits, global peak 2000 nits | 100% P3 colour gamut 
+| 1.05 mm ultra-thin symmetrical bezels
+
+3. [Memory & SIM]: 12GB RAM | 256GB internal memory | 
+LPDDR5X Ultra | UFS 4.1
+
+4. [Processor]: MediaTek Dimensity 9500 | Efficient 
+VC Liquid Cooling | Ultimate Thermal Stack & Intelligent 
+Temperature Control | Stability during long 4K/60fps 
+recording
+
+5. [Battery]: 6040mAh (TYP) | Lithium battery | 
+Semi-solid electrolyte | Battery Life Extender and 
+Instant Wake
+
+6. [Build & Design]: Minimalist compact flat design | 
+6.31-inch small flat screen body | 190g, 7.95mm slim | 
+Unibody curved glass frame
+
+7. [Security & Protection]: 3D Ultrasonic Fingerprint 
+Sensor | Sub-second unlock | Hardware-level security 
+chip for fingerprint/face/password encryption | IP68 + 
+IP69 dust & water resistance
+
+8. [Fast charging]: 90W FlashCharge | 40W wireless 
+charging  `,
+img:"https://i.ibb.co/KpSDdk3s/vivo.jpg",
+images:[
+  "https://i.ibb.co/KpSDdk3s/vivo.jpg",
+  "https://i.ibb.co/bMzbTr4V/mnkjh.jpg",
+  "https://i.ibb.co/rRVhBq1s/jnhbgv.jpg",
+  "https://i.ibb.co/p6wmkSB5/kmnhbgg.jpg",
+  "https://i.ibb.co/67rNpf4r/lokijuh.jpg",
+  "https://i.ibb.co/ZRYfQpBh/okjunhbg.jpg",
+],
+},
+
+21:{
+title:"Pent",
+price:"₹699",
+rating:"⭐ 6.4 (2 Lakh ratings)",
+full:`Main Material: Denim
+Gender: Male
+Color: Blue
+Fading: Wash
+Waist: Mid-rise
+Washing and Care: Machine wash
+Extend: Expand
+Fit: Slim-fit
+Size: 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37
+
+The seller offers a wide selection of products 
+from renowned brands in Bangladesh, promising a fast, 
+safe, and easy online shopping experience through 
+Daraz. It comes closer to the huge customers on this 
+leading online shopping platform all over Bangladesh 
+and serves to a greater extent for achieving higher 
+customer satisfaction. The brands working with Daraz 
+are not only serving top-class products but also are 
+dedicated to acquiring brand loyalty.`,
+img:"https://i.ibb.co/xqRXPkgD/pom.jpg",
+images:[
+  "https://i.ibb.co/xqRXPkgD/pom.jpg",
+  "https://i.ibb.co/G47SzSwr/hjbbnjhj.jpg",
+],
+},
+
+22:{
+title:"Pent",
+price:"₹1299",
+rating:"⭐ 7.2 (5.2 Lakh ratings)",
+full:``,
+img:"https://i.ibb.co/xKSXkmBb/bb.jpg",
+},
+
+23:{
+title:"Pent",
+price:"₹799",
+rating:"⭐ 9.2 (5 Lakh ratings)",
+full:``,
+img:"https://i.ibb.co/CKkbqQk8/nnn.jpg",
+},
+
+24:{
+title:"Pent",
+price:"₹999",
+rating:"⭐ 4.2 (51 Lakh ratings)",
+full:``,
+img:"https://i.ibb.co/N286gbZX/oo.jpg",
+},
+
+25:{
+title:"Pent",
+price:"₹559",
+rating:"⭐ 6.6 (1 Lakh ratings)",
+full:``,
+img:"https://i.ibb.co/G31WdY6P/hhh.jpg",
+},
+
+26:{
+title:"Pent",
+price:"₹699",
+rating:"⭐ 6.9 (12 Lakh ratings)",
+full:``,
+img:"https://i.ibb.co/Pvw6HgWg/fgf.jpg",
+},
+
+27:{
+title:"Pent",
+price:"₹1999",
+rating:"⭐ 5.4 (45 Lakh ratings)",
+full:``,
+img:"https://i.ibb.co/fVKVfvX9/jjgjb.jpg",
+},
+
+28:{
+title:"Pent",
+price:"₹599",
+rating:"⭐ 5.9 (42 Lakh ratings)",
+full:``,
+img:"https://i.ibb.co/ZzXWZDrR/cc.jpg",
+},
+
+29:{
+title:"Pent",
+price:"₹999",
+rating:"⭐ 8.6 (54 Lakh ratings)",
+full:``,
+img:"https://i.ibb.co/v418HNVp/jjjvghv.jpg",
+},
+
+30:{
+title:"Pent",
+price:"₹749",
+rating:"⭐ 9.4 (59 Lakh ratings)",
+full:``,
+img:"https://i.ibb.co/VWmBn8Mm/kk.jpg",
+},
+
+31:{
+title:"Pent",
+price:"₹899",
+rating:"⭐ 7.6 (49 Lakh ratings)",
+full:``,
+img:"https://i.ibb.co/rW9KdQ2/kkklkjj.jpg",
+},
+
+32:{
+title:"LCD",
+price:"₹19999",
+rating:"⭐ 7.5 (45 Lakh ratings)",
+full:``,
+img:"https://i.ibb.co/20BhVJWg/bb.jpg",
+},
+
+33:{
+title:"LCD",
+price:"₹24999",
+rating:"⭐ 7.2 (42 Lakh ratings)",
+full:``,
+img:"https://i.ibb.co/cXsdHyv8/kk.jpg",
+},
+
+34:{
+title:"LCD",
+price:"₹27999",
+rating:"⭐ 7.3 (59 Lakh ratings)",
+full:``,
+img:"https://i.ibb.co/XrfrvRF5/ll.jpg",
+},
+
+35:{
+title:"LCD",
+price:"₹30999",
+rating:"⭐ 8.9 (89 Lakh ratings)",
+full:``,
+img:"https://i.ibb.co/LDDkTTry/oo.jpg",
+},
+
+36:{
+title:"LCD",
+price:"₹32999",
+rating:"⭐ 7.5 (40 Lakh ratings)",
+full:``,
+img:"https://i.ibb.co/RpKWsxX8/jj.jpg",
+},
+
+37:{
+title:"Music Player",
+price:"₹4999",
+rating:"⭐ 5.6 (39 Lakh ratings)",
+full:``,
+img:"https://i.ibb.co/0jYXkL6x/kkl.jpg",
+},
+
+38:{
+title:"Music Player",
+price:"₹7999",
+rating:"⭐ 8.6 (59 Lakh ratings)",
+full:``,
+img:"https://i.ibb.co/ZpKvjYNb/pp.jpg",
+},
+
+39:{
+title:"Shirt",
+price:"₹599",
+rating:"⭐ 6.6 (9 Lakh ratings)",
+full:``,
+img:"https://i.ibb.co/0yf9ThxP/ioi.jpg",
+},
+
+40:{
+title:"Shirt",
+price:"₹499",
+rating:"⭐ 4.6 (29 Lakh ratings)",
+full:``,
+img:"https://i.ibb.co/gMQv1DMY/popo.jpg",
+},
+
+41:{
+title:"Shirt",
+price:"₹749",
+rating:"⭐ 6.7 (8 Lakh ratings)",
+full:``,
+img:"https://i.ibb.co/LTHSMJ6/jjd.jpg",
+},
+
+42:{
+title:"Shirt",
+price:"₹699",
+rating:"⭐ 8.9 (4 Lakh ratings)",
+full:``,
+img:"https://i.ibb.co/60VK0154/dhg.jpg",
+},
+
+43:{
+title:"Shirt",
+price:"₹649",
+rating:"⭐ 7.9 (9 Lakh ratings)",
+full:``,
+img:"https://i.ibb.co/bjf0BLjy/ww.jpg",
+},
+
+44:{
+title:"Shirt",
+price:"₹679",
+rating:"⭐ 7.6 (1.2 Lakh ratings)",
+full:``,
+img:"https://i.ibb.co/wrw3FQQR/hfjdn.jpg",
+},
+
+45:{
+title:"T-Shirt",
+price:"₹499",
+rating:"⭐ 7.4 (45 Lakh ratings)",
+full:``,
+img:"https://i.ibb.co/pvBKDSHf/cc.jpg",
+},
+
+46:{
+title:"T-Shirt",
+price:"₹479",
+rating:"⭐ 7.3 (27 Lakh ratings)",
+full:``,
+img:"https://i.ibb.co/cKvGGW6Q/ddd.jpg",
+},
+
+47:{
+title:"T-Shirt",
+price:"₹499",
+rating:"⭐ 7.0 (10 Lakh ratings)",
+full:``,
+img:"https://i.ibb.co/1fHXVTBZ/gb.jpg",
+},
+
+48:{
+title:"T-Shirt",
+price:"₹599",
+rating:"⭐ 5.8 (22 Lakh ratings)",
+full:``,
+img:"https://i.ibb.co/XfsG18dp/ggg.jpg",
+},
+
+49:{
+title:"T-Shirt",
+price:"₹599",
+rating:"⭐ 8.8 (6.9 Lakh ratings)",
+full:``,
+img:"https://i.ibb.co/0pGDRxNN/ghj.jpg",
+},
+
+50:{
+title:"T-Shirt",
+price:"₹449",
+rating:"⭐ 8.9 (5.8 Lakh ratings)",
+full:``,
+img:"https://i.ibb.co/zVrHHdkq/kkm.jpg",
+},
+
+51:{
+title:"T-Shirt",
+price:"₹399",
+rating:"⭐ 9.9 (4.2 Lakh ratings)",
+full:``,
+img:"https://i.ibb.co/B5m2MXJk/mm.jpg",
+},
+
+52:{
+title:"T-Shirt",
+price:"₹559",
+rating:"⭐ 6.8 (4.9 Lakh ratings)",
+full:``,
+img:"https://i.ibb.co/XZp2cMNF/njn.jpg",
+},
+
+53:{
+title:"T-Shirt",
+price:"₹799",
+rating:"⭐ 8.6 (3.9 Lakh ratings)",
+full:``,
+img:"https://i.ibb.co/3YT6M1m6/sss.jpg",
+},
+
+54:{
+title:"T-Shirt",
+price:"₹599",
+rating:"⭐ 5.7 (2.8 Lakh ratings)",
+full:``,
+img:"https://i.ibb.co/fGS5nDbB/uu.jpg",
+},
+
+55:{
+title:"T-Shirt",
+price:"₹679",
+rating:"⭐ 8.3 (3.6 Lakh ratings)",
+full:``,
+img:"https://i.ibb.co/6JtCN0dh/yy.jpg",
+},
+
+56:{
+title:"Shervani",
+price:"₹1199",
+rating:"⭐ 7.6 (1.2 Lakh ratings)",
+full:``,
+img:"https://i.ibb.co/xtzq30jj/ash.jpg",
+},
+
+57:{
+title:"Shervani",
+price:"₹1499",
+rating:"⭐ 7.9 (4.23 Lakh ratings)",
+full:``,
+img:"https://i.ibb.co/gMG7dzc6/hjhjbj.jpg",
+},
+
+58:{
+title:"Shervani",
+price:"₹1999",
+rating:"⭐ 7.0 (3.45 Lakh ratings)",
+full:``,
+img:"https://i.ibb.co/jv5SHXmM/ioiolklkm.jpg",
+},
+
+59:{
+title:"Shervani",
+price:"₹2199",
+rating:"⭐ 8.7 (8.9 Lakh ratings)",
+full:``,
+img:"https://i.ibb.co/JF8xQvG9/mmnjnj.jpg",
+},
+
+60:{
+title:"Shervani",
+price:"₹1799",
+rating:"⭐ 5.5 (6.8 Lakh ratings)",
+full:``,
+img:"https://i.ibb.co/Xk5kYGq7/ttt.jpg",
+},
+
+61:{
+title:"OPPO Reno 15 5G",
+price:"₹46999",
+rating:"⭐ 8.6 (5210 ratings)",
+full:`Brand : OPPO
+
+Operating System : Android 15
+
+RAM Memory Installed Size : 8 GB
+
+Memory Storage Capacity : 256 GB
+
+Screen Size : 6.59 Inches
+
+Model Name : Reno 15
+
+【DESIGN – A Beautiful Back That Comes to Life】The OPPO 
+Reno 15 features the stunning Dancing Aurora Design. When 
+you move the phone, flowing light patterns move like water 
+across its shaped glass back. Inspired by the northern 
+lights in the sky, the colors change smoothly, making 
+every phone look one-of-a-kind. It has a premium and 
+artistic look that grabs your attention.
+
+【CAMERA – Make Your Everyday Photos Look Amazing】Capture 
+your life easily with a smart triple-camera system. The main 
+50MP camera has technology that reduces blur from handshakes. 
+It is paired with a 50MP camera that lets you zoom in without 
+losing quality, and a wide-angle lens to fit more in the shot. 
+The phone's smart technology recognizes what you're taking a 
+photo of—like a person, food, or sunset—and automatically makes 
+the colors, details, and lighting better. This helps you take 
+clear portraits, beautiful landscapes, and steady videos without 
+any complicated settings.
+
+【DISPLAY – A Big, Smooth Screen for Viewing Comfort】Enjoy 
+watching videos and more on a large 6.59-inch screen designed 
+to be easy on your eyes with clear and bright pictures. The 
+120Hz refresh rate makes every scroll and swipe feel incredibly 
+fluid and fast. This makes streaming movies, browsing the web, 
+and playing games feel naturally smooth.
+
+【PERFORMANCE – Smooth and Reliable for Everything You Do】Built 
+with a powerful and efficient processor (the Snapdragon 7 Gen 4), 
+the Reno 15 gives you reliable speed for everyday apps, social 
+media, entertainment, and casual gaming. It handles multiple tasks 
+smoothly while saving battery power throughout your day.
+
+【BATTERY – Made to Last All Day and Charge Fast】A large 6500mAh 
+battery ensures you can use your phone for work and fun for a long 
+time without needing a charge. When the battery does get low, 80W 
+SuperVOOC fast charging quickly fills it up, so you don't have to 
+stay plugged in for long.`,
+img:"https://i.ibb.co/rRF8tgGd/bcndhc-bx.jpg",
+images:[
+  "https://i.ibb.co/rRF8tgGd/bcndhc-bx.jpg",
+  "https://i.ibb.co/zhh8MtD3/egdhbchf.jpg",
+  "https://i.ibb.co/ZRNQJDLn/cdhvnfhd.jpg",
+  "https://i.ibb.co/N6CSmgdq/dhfhidisf.jpg",
+  "https://i.ibb.co/cK8WMcXg/ehfgcb.jpg",
+  "https://i.ibb.co/Kx8m57dt/fhvbndbc.jpg",
+],
+},
+
+62:{
+title:"OPPO Reno 12 Pro 5G",
+price:"₹50999",
+rating:"⭐ 9.6 (4941 ratings)",
+full:`Brand : OPPO
+
+Colour	: Space Brown
+
+Operating System : Android 14
+
+RAM Memory Installed Size : 12 GB
+
+CPU Model : Others
+
+CPU Speed : 3.4 GHz
+
+Maximum Display Resolution	 :  1920 x 1080
+
+Battery Capacity	 : 5000 Milliamp Hours
+
+Memory Storage Capacity : 256 GB
+
+Video Capture Resolution	 :  1080p
+
+12 GB RAM | 256 GB ROM | Expandable Upto 1 TB
+
+17.02 cm (6.7 inch) Full HD+ Display
+
+50MP + 8MP + 50MP | 50MP Front Camera
+5000 mAh Battery
+
+Dimensity 7300 Energy Processor
+
+The new Oppo Reno 12 Pro 5G is powered by the MediaTek 
+Dimensity 7300-Energy. Built on a 4nm process, this octa
+-core chip features four high-performance A78 cores and 
+four efficiency A55 cores, aiming to balance power and 
+efficiency. The GPU duties are handled by the Arm Mali-G615.
+
+What's included
+
+1 Year Manufacturer Warranty for Device and 6 Months 
+Manufacturer Warranty for Inbox Accessories
+
+What's not included
+
+Warranty period expired/due to liquid or moisture/other 
+natural disasters/Failure to use and maintain the product 
+according to the instructions/natural wear and tear. Manual, 
+warranty card, protect shell are not covered.
+
+How to claim
+
+Call on our customer care number 1800 103 2777 Email on 
+infoindia@oppo.com to avail warranties
+
+Terms and conditions
+
+Warranty information is displayed as provided by the seller, 
+and Amazon.in does not take any responsibility for any 
+inaccuracies or claims based on this information.`,
+img:"https://i.ibb.co/RpMRqBst/abvfghcg.jpg",
+images:[
+  "https://i.ibb.co/RpMRqBst/abvfghcg.jpg",
+  "https://i.ibb.co/M5PHG41f/bhvhgfj.jpg",
+  "https://i.ibb.co/6jtqmmL/cgfhvbgj.jpg",
+  "https://i.ibb.co/3mJ839Bn/dgfvbcgh.jpg",
+  "https://i.ibb.co/xSyhCV0z/erdtygfvc.jpg",
+  "https://i.ibb.co/hFdmTMqq/fdcvgfrt.jpg",
+],
+},
+
+63:{
+title:"OPPO F31 Pro+ 5G",
+price:"₹35999",
+rating:"⭐ 6.6 (3625 ratings)",
+full:`Brand : OPPO
+
+Operating System : Android 14
+
+RAM Memory Installed Size : 8 GB
+
+CPU Model : Others
+
+CPU Speed : 2.63 GHz
+
+Memory Storage Capacity : 256 GB
+
+6.8″ Ultra-Bright, Eye-Caring Display: The 17.27cm (6.8 Inch) 
+AMOLED screen delivers cinematic visuals with 1600 nits 
+brightness, 120Hz refresh rate, and 10-bit color depth. With a 
+93.5% screen-to-body ratio and 2160Hz PWM dimming, it’s built 
+for smooth, vibrant, and eye-friendly viewing anywhere. Five 
+advanced eye-protection technologies ensure comfort day or 
+night—hardware-level blue light reduction, natural-light 
+adaptation, circadian rhythm color adjustment, smart backlight, 
+and visibility optimization.
+
+Pro-Grade Camera -Capture True Colors: 50 MP Main Camera and 2 
+MP Portrait Camera, and a sharp 32 MP Front Camera, this phone 
+turns every shot into a masterpiece. 4K Underwater Videography/
+photography mode allows users to capture photos and videos 
+underwater. Advanced HDR Algorithm Optimization enhances dynamic 
+range, suppresses highlights, and reduces noise, delivering crisp 
+images even in low light. Capture cinematic moments with ease 
+using Dual-View Video, Live Photos, and Dynamic Capturing, which 
+automatically records video snippets around every click create 
+stunning, professional-grade photos effortlessly.
+
+Performance That Powers Every Moment with Snapdragon 7: Qualcomm 
+Snapdragon 7 Gen 3 Mobile Platform × Trinity Engine To ensure 
+smooth performance under high-load applications, in harsh 
+environments, and over extended usage and gaming, backed by a 
+5219 mm² VC cooling system for sustained performance. Running on 
+ColorOS 15, it’s optimised for 72-month fluency protection to stay 
+fast for years.
+
+Power for Days, Safety Guaranteed: Equipped with OPPO’s largest-
+ever 7000mAh battery, the F31 Pro+ delivers worry-free endurance. 
+From 55 hours of music to 16+ hours of YouTube streaming, it 
+ensures uninterrupted usage. Even with only 5% left, you still get 
+1.8 hours of calls, giving peace of mind on the longest days. Stay 
+unstoppable with 80W SUPERVOOC lightning-fast charging. Just 5 
+minutes plugged in provides hours of use, and a full charge completes 
+in just 61 minutes. With self-repairing electrolyte technology, 
+the battery retains over 80% health for 5 years, making it one of 
+the most durable in industry.
+
+Always Connected -Communication Without Signal: Powered by the AI 
+LinkBoost 3.0 S1 chip and Hunter Antenna, the F31 Pro+ ensures 
+stronger signals and faster speeds. TÜV Rheinland-certified 
+connectivity guarantees smoother calls and stable performance, 
+even in weak-signal areas. When networks fail, Beacon Link 2.0 
+enables peer-to-peer Bluetooth voice calls up to 210m—perfect for 
+treks, festivals, or emergencies.
+
+Bypass Charging: Smarter, Cooler, Safer: For marathon gaming or 
+extended use, Bypass Charging powers the phone directly, reducing 
+heat and protecting long-term battery health. With this feature 
+enabled in the Settings interface, the charger directly powers the 
+device, by passing the battery storage process and maintaining 
+long-term durability.
+
+Military-Grade Protection, Unyielding Defense: Engineered for the 
+toughest conditions, OPPO F31 Pro+ complies with MIL-STD-810H and 
+GJB shock standards. It withstands drops from 1.22m, blazing +71°C 
+heat, freezing -50°C cold, and exposure to sand, salt spray, rain, 
+and ice. A phone is designed not just for daily life, but for every 
+adventure.
+
+Smarter OS, AI Everywhere: The AI-powered ColorOS 15 brings innovative 
+features like Smart Document (AI summaries, translations, rewriting), 
+Smart Note (AI-enhanced note-taking), and high-quality scanning. 
+Integrated Google Gemini delivers multimodal AI intelligence, providing 
+advanced language understanding, content creation, and reasoning.
+
+Ultimate Security & Intelligent Speaker Drainage System: With O-Lock 
+anti-theft technology, your device instantly locks if stolen, 
+preventing data breaches and blocking unauthorized resets or SIM 
+swaps. Spam call blocking ensures every call is secure and meaningful. 
+An enhanced Speaker Cleaner system rapidly expels water and debris 
+at the touch of a button, restoring crystal-clear sound instantly.`,
+img:"https://i.ibb.co/JwQ89Myz/asbxvcdgdng.jpg",
+images:[
+  "https://i.ibb.co/JwQ89Myz/asbxvcdgdng.jpg",
+  "https://i.ibb.co/zHWXM1cZ/bhdnjrurf.jpg",
+  "https://i.ibb.co/QFw8ggGx/cjdnbmbkgmvb.jpg",
+  "https://i.ibb.co/MkMgBqhR/dfjfjenfkermfg.jpg",
+  "https://i.ibb.co/b5b4rrJf/emdnvkdnfvklf.jpg",
+  "https://i.ibb.co/Gw7H08b/fhsnfkvndkm.jpg",
+],
+},
+
+64:{
+title:"Galaxy S26 Ultra 5G",
+price:"₹169999",
+rating:"⭐ 7.1 (3568 ratings)",
+full:`Brand : Samsung
+
+Colour	: Cobalt Violet
+
+Operating System : Android 16
+
+Maximum Display Resolution	: 3120 x 1440
+
+Display Pixel Density	: 499 Pixels Per Inch (PPI)
+
+RAM Memory Installed Size : 12 GB
+
+Battery Capacity	: 5000 Milliamp Hours
+
+CPU Model : Snapdragon
+
+CPU Speed : 4.74 GHz
+
+Video Capture Resolution	 : 4k, 8k
+
+Memory Storage Capacity : 256 GB
+
+Front Photo Sensor Resolution	: 12 MP
+
+Rear Facing Camera Photo Sensor Resolution : 	10, 200, 50, 50 MP
+
+Camera Description : 	Front, Rear
+
+Camera Flash Type :	LED
+
+Shooting Modes	: Dual Recording,Food,Hyperlapse,Night,Panorama,
+                  Photo,Portrait,Portrait Video,Pro,Pro Video,
+                  Single Take,Slow Motion,Video
+
+Number of Rear Facing Cameras : 	4
+
+Number of Front Cameras : 	1
+
+Built-in Privacy Display - Say hi to world's first Privacy Display 
+on mobile. With this new layer of privacy, one can customize its 
+screen with multiple viewability settings to ensure your everyday 
+moments remain truly yours. Experience complete control with defense 
+grade Knox security, on device protection and enjoy fast, reliable 
+and secure payment anywhere with Samsung Wallet.
+
+Agentic AI Experience - Enjoy the pinnacle of mobile AI innovation 
+with the easiest and effortless AI phone built to simplify everyday 
+interactions and inspire confidence as the all-new Galaxy AI becomes 
+truly intuitive and adaptive. The new Now Nudge intelligently 
+reduces the steps and offers real-time suggestions. Find exactly 
+what you are looking in just one quick search with Finder feature on 
+Home screen. Add to it, the new One UI 8.5 personalizes your Galaxy 
+in just a tap.
+
+200MP High Resolution Camera - Capture bright, detailed videos even 
+at night with the brightest camera system and enhanced noise reduction 
+solution. Now, easily edit your photos with Photo Assist or create 
+personalized stickers from photos in a simple tap with Creative Studio, 
+get the best end to end Camera experience.
+
+Snapdragon 8 Elite Gen 5 for Galaxy - Play graphic heavy games for 
+long without ever worrying about your device at it now comes with the 
+most powerful, customized processor and a newly designed Vapor Chamber. 
+Galaxy S26 Ultra has Super Fast charging 3.0 supporting up to 60W 
+charging speed and Super Fast Wireless charging supporting up to 25W 
+charging speed, indeed ultra fast charging.
+
+Ultra Modern, Sleek Design - A balanced design crafted with a new ambient 
+island camera design and an Armor Aluminum frame fitted with Corning 
+Gorilla Glass, and with stunning galaxy inspired colors, the Galaxy S26 
+Ultra is our slimmest Ultra yet.
+
+★  Warranty details  ★
+
+What's included
+
+1 Year Manufacturer Warranty for Device and 6 Months for In-Box
+Accessories
+
+How to claim
+
+Call on our customer care number 18005726786 and Email on support.
+india@samsung.com. Valid proof of purchase required Backup data 
+and get the handset/Accessory for the service center. Defects 
+caused by animals or insects if product purchased is not used 
+according to instructions given in INSTRUCTION MANUAL. Under no 
+circumstances shall Samsung be liable for any loss, cost, expense, 
+inconvenience or damage exceeding the purchase price of the product.
+
+Terms and conditions
+
+Warranty information is displayed as provided by the seller, and 
+Amazon.in does not take any responsibility for any inaccuracies or 
+claims based on this information.`,
+img:"https://i.ibb.co/ZpFwHTy2/adxcfvghb.jpg",
+images:[
+  "https://i.ibb.co/ZpFwHTy2/adxcfvghb.jpg",
+  "https://i.ibb.co/yBVGq2n0/bvgfcnjhb.jpg",
+  "https://i.ibb.co/0RYNfJyH/cgvbfbmhb.jpg",
+  "https://i.ibb.co/DP5LBYgn/dgfcgvbhn.jpg",
+  "https://i.ibb.co/1tK8DZ8y/edfcvgbhnj.jpg",
+  "https://i.ibb.co/bjP33gLP/rfcgvgfdvcg.jpg",
+],
+},
+
+65:{
+title:"Galaxy A16 5G",
+price:"₹20999",
+rating:"⭐ 8.1 (4951 ratings)",
+full:`Brand : Samsung
+
+Colour	: Light Green
+
+Operating System : Android 14
+
+Maximum Display Resolution	: 2340 x 1080 Pixels
+
+RAM Memory Installed Size : 8 GB
+
+CPU Model : A Series A8
+
+Battery Capacity : 	5000 Milliamp Hours
+
+CPU Speed : 2.4 GHz
+
+Memory Storage Capacity : 128 GB
+
+Front Photo Sensor Resolution	: 13 MP
+
+Rear Facing Camera Photo Sensor Resolution	 : 2, 5, 50 MP
+
+Camera Description : 	Front, Rear
+
+Camera Flash Type	 : LED
+
+Shooting Modes	: AR Zone,Food,Hyperlapse,Macro,Night,
+                  Panorama,Photo,Portrait,Pro,Slow Motion,
+                  Video
+
+Optical Sensor Resolution :	50 MP
+
+Number of Rear Facing Cameras : 	3
+
+Digital Zoom	 : 10 x
+
+Number of Front Cameras : 	1
+
+Display - Vivid visuals on a 6.7” FHD+ Super AMOLED display. 
+90Hz refresh rate. More to see on the larger Infinity-U display 
+with minimized bezels. True-to-life colors and crisp contrast 
+with 1M:1 ratio.
+
+Camera - High Resolution Triple-lens Camera setup with 50MP 
+main, 5MP ultra-wide and 2MP macro lens. 13MP front camera ideal 
+for sharp selfies. Capture every detail in different vibes and 
+wider perspectives.
+
+Durability - IP54 rating for dust and splash resistance and 
+Gorilla Glass protection for awesome durability. Defence grade 
+security with Samsung Knox for complete data safety.
+
+Performance - Enjoy what you love hassle-free. Be it binge 
+watching with powerful 5000 mAh battery with 25W fast charging 
+support last upto 2 days on a single charge, or multitasking 
+effortlessly with powerful processor.
+
+Exclusive Features - Future-ready with segment best 6 times OS 
+upgrades and 6 years of security updates. Voice Focus for clear 
+calls. Hassle free payments with Tap and Pay on Samsung Wallet. 
+Seamless experience with One UI`,
+img:"https://i.ibb.co/SD9P5dJd/axfzcfgfvhvb.jpg",
+images:[
+  "https://i.ibb.co/SD9P5dJd/axfzcfgfvhvb.jpg",
+  "https://i.ibb.co/BH1Kc7Gf/bgvhvcfxxsdz.jpg",
+  "https://i.ibb.co/20PZmcF8/cgfgbkmkkjiu.jpg",
+  "https://i.ibb.co/gb1QSD93/djbnhgyterewq.jpg",
+  "https://i.ibb.co/xqQ6ycxB/eghfytyuj-nbcvxg.jpg",
+  "https://i.ibb.co/gbMHnj2H/kmnjhytgfrd.jpg",
+],
+},
+
+66:{
+title:"iPhone 17 Pro Max",
+price:"₹150999",
+rating:"⭐ 7.9 (5124 ratings)",
+full:`Brand : Apple
+
+Colour	: Silver
+
+Operating System : iOS
+
+RAM Memory Installed Size : 0.1 GB
+
+CPU Speed : 0.1 GHz
+
+Maximum Display Resolution	 :  2868 x 1320 Pixels
+
+Front Photo Sensor Resolution	: 18 MP
+
+Rear Facing Camera Photo Sensor Resolution	 : 48 MP
+
+Number of Rear Facing Cameras	: 3
+
+Number of Front Cameras	: 1
+
+Memory Storage Capacity : 1 TB
+
+Battery Power : 	18.75 Watt Hours
+
+Screen Size : 6.9 Inches
+
+Effective Video Resolution	: 2160 Pixels
+
+Video Capture Resolution	 : 1080p, 4k, 720p
+
+Frame Rate  : 	120 Hz
+
+UNIBODY DESIGN. FOR EXCEPTIONAL POWER — Heat-forged aluminium 
+unibody enclosure for the most powerful iPhone ever made.
+
+DURABLE CERAMIC SHIELD. FRONT AND BACK — Ceramic Shield protects 
+the back of iPhone 17 Pro Max, making it 4x more resistant to 
+cracks. And the new Ceramic Shield 2 on the front has 3x better 
+scratch resistance.
+
+THE ULTIMATE PRO CAMERA SYSTEM — With all 48MP rear cameras and 
+8x optical-quality zoom — the longest zoom ever on an iPhone. It’s 
+the equivalent of 8 pro lenses in your pocket.
+
+18MP CENTER STAGE FRONT CAMERA — Flexible ways to frame your shot. 
+Smarter group selfies, Dual Capture video for simultaneous front and 
+rear recording, and more.
+
+A19 PRO CHIP. VAPOUR COOLED. LIGHTNING FAST — A19 Pro is the most 
+powerful iPhone chip yet, delivering up to 40% better sustained 
+performance.
+
+BEST BATTERY LIFE IN ANY IPHONE — The unibody design creates massive 
+additional battery capacity, for up to 37 hours of video playback. 
+Charge up to 50% in 20 minutes.
+
+iOS — A fresh design with Liquid Glass. Beautiful, delightful and 
+instantly familiar. With a more vibrant Lock Screen, customisable 
+backgrounds and polls in Messages, Call Screening and more.
+
+BUILT FOR APPLE INTELLIGENCE — Personal, private, powerful. Write, 
+express yourself and get things done effortlessly.
+
+VITAL SAFETY FEATURES — With Crash Detection, iPhone can detect a 
+severe car crash and call for help if you can’t.
+
+STRONGER CONNECTIVITY. SUPERFAST SPEEDS — Stay connected at faster 
+speeds with secure connections to Wi-Fi 7, 5G networks and Bluetooth 
+6, plus eSIM.
+
+
+Display Size: The display has rounded corners.
+
+When measured as a rectangle, the screen is 17.42 cm/6.86" (iPhone 
+17 Pro Max), 16.63 cm/6.55" (iPhone Air), 15.93 cm/6.27" (iPhone 17, 
+iPhone 17 Pro) or 15.40 cm/6.06" (iPhone 16e) diagonally. Actual 
+viewable area is less.
+
+Power and Battery: All battery claims depend on
+
+network configuration and many other factors; actual results will 
+vary. Battery has limited recharge cycles and may eventually need 
+to be replaced. Battery life and charge cycles vary by use and 
+settings. See apple.com/in/batteries and apple.com/in/iphone/
+battery.html for more information.
+
+Apple Intelligence: Available in beta. Some features may not be 
+available in all regions or languages. For feature and language 
+availability and system requirements, see support.apple.com/121115.
+
+Live Translation in Phone and FaceTime: Available for one-on-one 
+calls in English (UK, US), French (France), German, Portuguese (Brazil) 
+and Spanish (Spain) when Apple Intelligence is enabled on a compatible 
+iPhone, iPad or Mac.
+
+eSIM: Use of an eSIM requires a carrier that supports eSIM and a wireless 
+service plan. See your carrier for details. To learn more, visit 
+apple.com/in/esim.
+
+Storage: 1GB = 1 billion bytes and 1TB = 1 trillion bytes; actual 
+formatted capacity is less.
+
+Scratch Resistance: 3x better scratch resistance
+
+of Ceramic Shield 2 is compared with previous-generation iPhone.
+
+Crash Detection: iPhone 14 and later can detect a severe car crash and 
+call for help. Requires acellular connection or Wi-Fi calling.
+
+USB Transfer Speed: 20x faster transfers for iPhone 17 Pro models with 
+USB 3 compared with USB 2. USB 3 cable with 10 Gbps speed is required.
+
+100% Fibre-Based Packaging: Based on retail packaging as shipped by Apple. 
+Breakdown of US retail packaging by weight. Adhesives, inks and coatings 
+are excluded from the calculations of plastic content and packaging weight.
+
+Switching from an Android Phone: Download the Move to iOS app from Google 
+Play.
+
+Apple TV+ Offer: New and qualified returning subscribers only. ₹99/month 
+after free trial. Only one offer per Apple Account and only one offer 
+per family if you're part of a Family Sharing group, regardless of the 
+number of devices you or your family purchases. This offer is not 
+available if you or your family have previously accepted an Apple TV+ 
+3-month-free or 1-year-free offer. Offer is valid for 3 months after 
+eligible device activation. Plan automatically renews until cancelled. 
+Restrictions and other terms apply. One subscription per Family Sharing 
+group.
+
+Accessories: Accessories are sold separately; availability varies by 
+region.
+
+Apple TV+: Requires a subscription.
+
+Feature, App and Service Availability: Features are subject to change. 
+Some features, applications and services may not be available in all 
+regions or languages.
+
+App Store: Apps are available on the App Store.`,
+img:"https://i.ibb.co/TMRBCn9L/anbhgvfty.jpg",
+images:[
+  "https://i.ibb.co/TMRBCn9L/anbhgvfty.jpg",
+  "https://i.ibb.co/DfwwmRTZ/bhgytnjhhh.jpg",
+  "https://i.ibb.co/d05hYrBC/cgbvhftyhb.jpg",
+  "https://i.ibb.co/Xf0q6hMg/dhnbnjhygj.jpg",
+  "https://i.ibb.co/fzsjx5jf/edfcvxgvbgfv.jpg",
+  "https://i.ibb.co/Gf2m8jJg/ftgrgujbjh.jpg",
+],
+},
+
+67:{
+title:"iPhone 14 Pro Max",
+price:"₹135999",
+rating:"⭐ 8.9 (4958 ratings)",
+full:`Brand	 : Apple
+
+Colours  : 	Deep Purple
+
+Model  : 	iPhone 14 Pro Max
+
+Operating System : 	iOS v16
+
+RAM	  :  6 GB
+
+SIM Slot(s)	: Dual SIM, GSM+GSM
+
+SIM Size	 : SIM1: Nano, SIM2: eSIM
+
+Network	 : 5G Supported in India, 4G Supported in India, 3G, 2G
+
+Internal Memory	: 256 GB
+
+Rear Camera : 	48 MP + 12 MP + 12 MP
+
+Front Camera	: 12 MP
+
+Warranty	 :  1 year manufacturer warranty for iPhone and 6 
+              month warranty for accessories in the box 
+
+Buy the Apple iPhone 14 Pro Max 256 GB (Deep Purple, 6 GB RAM) 
+smartphone online at the best prices in India. The Smartphone 
+is available with 6 GB of RAM and 256 GB of inbuilt storage at 
+a starting price of Rs. 127214. The smartphone from is available 
+in Deep Purple color.
+
+With a pixel density of 460 ppi, you will enjoy watching your 
+favorite content on the Apple iPhone 14 Pro Max 256 GB (Deep Purple, 
+6 GB RAM) with utmost clarity. With a pixel density of 460 ppi, 
+Apart from this, dimensions of the smartphone are 160.7 mmx 77.6 mmx 
+7.85 mm (H x W x T), and it weighs about 240 grams.
+
+This results in the smooth functioning of the phone and accessing 
+multiple apps simultaneously without any interruptions.
+
+The smartphone from Apple comes with 48 MP + 12 MP + 12 MP on the rear 
+so that you capture some lifelike pictures. Also, there are various 
+shooting modes like Continuous Shooting, High Dynamic Range mode (HDR),
+Yes, Retina Flash, and Triple. While on the front, the phone comes with 
+12 MP camera to click some stunning selfies.
+
+Besides, various connectivity options on the smartphone include 5G 
+Supported in India, 4G Supported in India, 3G, 2G, Wifi 802.11, a/ac/ax
+/b/g/n, MIMO, Mobile Hotspot, Bluetooth, GPS, and more.`,
+img:"https://i.ibb.co/GvKRTJkS/afsgxvdfs.jpg",
+images:[
+  "https://i.ibb.co/GvKRTJkS/afsgxvdfs.jpg",
+  "https://i.ibb.co/mPCq6v2/bhnjgvfty.jpg",
+  "https://i.ibb.co/RpXwGsjN/cfgvbhgty.jpg",
+  "https://i.ibb.co/KxLXktvB/dgcgtrtfgvh.jpg",
+  "https://i.ibb.co/7d6zd4XG/efdgcvgvhgvhn.jpg",
+],
+},
+
+68:{
+title:"OnePlus 15",
+price:"₹80999",
+rating:"⭐ 7.5 (4451 ratings)",
+full:`Brand : OnePlus
+
+Colour :	Infinite Black
+
+Operating System : Android 16, OxygenOS 16
+
+RAM Memory Installed Size : 12 GB
+
+Maximum Display Resolution :	2772×1272 Pixels
+
+CPU Model : Snapdragon 8 Elite
+
+CPU Speed : 4.61 GHz
+
+Battery Capacity :	7300 Milliampere Hour (mAh)
+
+Front Photo Sensor Resolution :	32 MP
+
+Phone Talk Time 	: 68.7 Hours
+
+Rear Facing Camera Photo Sensor Resolution :	50 MP
+
+Camera Description : 	Front, Rear
+
+Camera Flash Type :	LED
+
+Optical Sensor Resolution : 	50 MP
+
+Number of Rear Facing Cameras	: 3
+
+Digital Zoom :	120 x
+
+Number of Front Cameras :	1
+
+Memory Storage Capacity : 256 GB
+
+Power On. Limits Off - Meet the OnePlus 15, India’s first smartphone 
+powered by the Snapdragon 8 Elite chipset. With advanced 360° cooling, 
+ultra-fast RAM, and high-speed storage, experience gaming, multitasking, 
+and performance that never slows down.
+
+Tri-Chips for Ultimate Performance - With a blazing 165 Hz refresh rate, 
+the OnePlus 15 features the OP Gaming Core engine, a dedicated G2 Wi‑Fi 
+chip and a high‑speed touch‑response chip for ultra‑low latency and 
+flawless control.
+
+Meet Plus Mind - The world’s first AI tool built to work seamlessly with 
+Gemini. It intelligently captures, organizes, and recalls everything you 
+see, so every idea, date, or detail is always within reach. Plan trips, 
+surface information from screenshots, and relive moments effortlessly — 
+all from your Mind Space app, powered by OnePlus AI.
+
+Go further, faster - The massive 7300mAh(typ)battery delivers exceptional 
+battery efficiency. With 120W SuperVOOC wired and 50W AirVOOC wireless 
+ultra-fast charging, OnePlus 15 is engineered to keep pace with your 
+busiest days and boldest adventures.
+
+Capture the world like a pro - The OnePlus 15 introduces Android’s first 
+4K 120 FPS Dolby Vision video — bringing cinematic slow motion to life 
+with stunning brightness and depth. Powered by a 50 MP triple camera, a 
+32 MP front lens, and the DetailMax Engine, every shot stays crisp, 
+vibrant, and true to life, in low light, high speed, or broad daylight.
+
+The most complete IP ratings in the industry - With 4 IP ratings - IP66/
+68/69/69K & Gorilla Glass Victus 2 - OnePlus 15 is ready to take on 
+anything that life throws at it. Be it rain or shine, your phone is always
+protected.`,
+img:"https://i.ibb.co/q3x0jnk3/asdwerfgh.jpg",
+images:[
+  "https://i.ibb.co/q3x0jnk3/asdwerfgh.jpg",
+  "https://i.ibb.co/fY5w37qL/bgtfhyedr.jpg",
+  "https://i.ibb.co/LXr8vRnG/cdfrgtyhuj.jpg",
+  "https://i.ibb.co/HfDJMh73/defvbghythjuh.jpg",
+  "https://i.ibb.co/hx7bGnnB/edfggvbhjnmk.jpg",
+  "https://i.ibb.co/YT7TQVC7/frjgigijmgdfbf.jpg",
+],
+},
+
+69:{
+title:"OnePlus 13",
+price:"₹53999",
+rating:"⭐ 7.9 (4854 ratings)",
+full:`Brand : OnePlus
+
+Colour : Midnight Ocean
+
+Operating System : Android 15, OxygenOS
+
+RAM Memory Installed Size : 12 GB
+
+CPU Model : Snapdragon 8 Elite
+
+Maximum Display Resolution	: 3168 X 1440 Pixels
+
+Front Photo Sensor Resolution	: 32 MP
+
+Camera Flash Type  : 	built-in
+
+Shooting Modes : 	Automatic, Landscape, Macro, Night Mode, 
+                  Portrait, Telephoto
+
+Number of Rear Facing Cameras	 :  3
+
+Number of Front Cameras	 :  1
+
+Battery Capacity : 	6000 Milliamp Hours
+
+Battery Charge Time  :  	36 Minutes
+
+Phone Talk Time	 :  34 Hours
+
+Video Capture Resolution   : 	4k
+
+CPU Speed : 3.2 GHz
+
+Memory Storage Capacity : 12 GB
+
+Flagship power made smarter with Qualcomm Snapdragon 8 Elite Mobile 
+Platform – the heart that powers the mind of OnePlus AI. With a 
+faster Neural Engine, an improved CPU and GPU, and a big jump in 
+memory bandwidth.
+
+OxygenOS 15 - Experience the power of all-new OnePlus AI. Search 
+smarter, crank up your creativity, and power your productivity for 
+a smoother digital life.
+
+5th-Gen Hasselblad Camera for Mobile combines a flagship 50MP triple 
+camera system – Wide 50MP Sony's LYT-808 with OIS, 3X Triprism Telephoto 
+50MP and an Ultra-wide 50MP (120° Fov, 1/2.75" sensor size) sensor.
+
+The all-new, record-breaking 2K ProXDR Display. Achieving an industry-
+first DisplayMate A++. Open your eyes to a new level of color accuracy, 
+brightness and color depth.
+
+Durability meets elegance with an IP69 and IP68 rating – The design is 
+forward-looking and future-proof. Experience the industry's highest 
+levels of water and dust resistance wherever your journey takes you.
+
+Ultra-slim OnePlus Silicon NanoStack Battery – Our biggest battery ever, 
+at 6000 mAh. Amp up your power with 100W wired fast charging, delivering 
+up to 100% charge in 36 minutes, 50W wireless fast charging, for up to 
+50% charge in 34 minutes.`,
+img:"https://i.ibb.co/W4MX5HnK/ashdsnxhd.jpg",
+images:[
+  "https://i.ibb.co/W4MX5HnK/ashdsnxhd.jpg",
+  "https://i.ibb.co/ksJd1BsX/bndhehfjhfjkc.jpg",
+  "https://i.ibb.co/QvTvjG6g/chdjfnsksnx.jpg",
+  "https://i.ibb.co/ZzKxfD5X/dhfvbnfjcfnvj.jpg",
+  "https://i.ibb.co/PvHrP4wN/ekfvnksdnvkvx.jpg",
+  "https://i.ibb.co/ycN7C0Wq/fjdjsdczjvbjsbv.jpg",
+],
+},
+
+70:{
+title:"OPPO K14x 5G",
+price:"₹18499",
+rating:"⭐ 7.7 (4512 ratings)",
+full:`Brand  :  OPPO
+
+Colour	:  Ice Blue
+
+Operating System  :  Android 15
+
+RAM Memory Installed Size  :  4 GB
+
+CPU Model  :  Mediatek Dimensity 6300
+
+CPU Speed  :  2.4 GHz
+
+Memory Storage Capacity  :  128 GB
+
+4 GB RAM + 128 GB ROM
+
+MediaTek Dimensity  :  6300 MT6835
+
+50 MP AI+ 2 MP REAR CAMERA
+5 MP FRONT CAMERA
+6500 mAh Battery
+6.75 inches (17.15 cm) Display
+
+Maximum Display Resolution	 :  720 x 1600
+
+Battery Power  :	6500 Milliamp Hours
+
+★ Warranty details ★
+
+
+What's included
+
+MANUFACTURER WARRANTY
+
+How to claim
+
+E-WARRANTY CARD
+
+Terms and conditions
+
+Warranty information is displayed as provided by the seller, 
+and Amazon.in does not take any responsibility for any 
+inaccuracies or claims based on this information.`,
+img:"https://i.ibb.co/mr5gvvDJ/axcvbnbnmkj.jpg",
+images:[
+  "https://i.ibb.co/mr5gvvDJ/axcvbnbnmkj.jpg",
+  "https://i.ibb.co/tM32Tyjz/bfgvbnmnhn.jpg",
+  "https://i.ibb.co/ynjYw3xH/cgfnngjhhvbjb.jpg",
+  "https://i.ibb.co/M3XY74y/dfcvggvbgbb.jpg",
+  "https://i.ibb.co/rG0tCrM3/edfcvgvgbh.jpg",
+  "https://i.ibb.co/1Y7CC6kg/fgvbhnjmklc.jpg",
+],
+},
+
+71:{
+title:"",
+price:"₹",
+rating:"⭐ 7.6 (49 Lakh ratings)",
+full:``,
+img:"",
+images:[
+  
+],
+},
+
+
+};
+
+
+const id = new URLSearchParams(window.location.search).get("id");
+const product = products[id];
+
+// Load product data
+document.getElementById("ptitle").innerText = product.title;
+document.getElementById("pprice").innerText = product.price;
+document.getElementById("prating").innerText = product.rating;
+document.getElementById("pdesc").innerText = product.desc;
+document.getElementById("pfull").innerText = product.full || "No additional details available.";
+
+// Main image set करें
+document.getElementById("pimg").src = product.img;
+
+// IMAGE SLIDER CREATE करें
+function createImageSlider() {
+  const slider = document.getElementById("imageSlider");
+  const images = product.images || [product.img]; // अगर multiple images नहीं हैं तो main img use करें
+  
+  slider.innerHTML = "";
+  
+  images.forEach((imgSrc, index) => {
+    const img = document.createElement("img");
+    img.src = imgSrc;
+    img.onclick = () => changeMainImage(imgSrc);
+    img.alt = "Product thumbnail";
+    
+    // पहली image को active mark करें
+    if (index === 0) {
+      img.classList.add("active");
+    }
+    
+    slider.appendChild(img);
+  });
+}
+
+// Main image change करने का function
+function changeMainImage(imgSrc) {
+  document.getElementById("pimg").src = imgSrc;
+  
+  // सभी thumbnails से active class remove करें
+  document.querySelectorAll("#imageSlider img").forEach(thumb => {
+    thumb.classList.remove("active");
+  });
+  
+  // Clicked thumbnail को active करें
+  event.target.classList.add("active");
+}
+
+// Page load पर slider initialize करें
+window.onload = function() {
+  createImageSlider();
+};
+
+// Cart functions (same रहेंगे)
+function addToCart() {
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  cart.push(product);
+  localStorage.setItem("cart", JSON.stringify(cart));
+  alert("Product added to cart!");
+}
+
+function buyNow() {
+  let orders = JSON.parse(localStorage.getItem("orders")) || [];
+  orders.push(product);
+  localStorage.setItem("orders", JSON.stringify(orders));
+  alert("Order placed successfully!");
+}
+
+// MODAL FUNCTIONS ⭐ नया
+function openModal(imgSrc) {
+  const modal = document.getElementById("imageModal");
+  const modalImg = document.getElementById("modalImg");
+  
+  modal.style.display = "flex";
+  modalImg.src = imgSrc;
+  document.body.style.overflow = "hidden"; // scroll disable
+}
+
+function closeModal() {
+  document.getElementById("imageModal").style.display = "none";
+  document.body.style.overflow = "auto"; // scroll enable
+}
+
+// ESC key से भी close
+document.addEventListener("keydown", function(e) {
+  if (e.key === "Escape") {
+    closeModal();
+  }
+});
+
+// Outside click से close
+document.getElementById("imageModal").onclick = function(e) {
+  if (e.target.id === "imageModal") {
+    closeModal();
+  }
+};
+
+// changeMainImage function को update करें
+function changeMainImage(imgSrc) {
+  document.getElementById("pimg").src = imgSrc;
+  document.querySelectorAll("#imageSlider img").forEach(thumb => {
+    thumb.classList.remove("active");
+  });
+  event.target.classList.add("active");
+}
+
+// ⭐ MAIN IMAGE CLICK EVENT
+document.getElementById("pimg").onclick = function() {
+  openModal(this.src);
+};
+
+/* ⭐ RELATED PRODUCTS FUNCTION - नया */
+function showRelatedProducts() {
+    const currentId = parseInt(id);
+    const storageKey = "related_" + currentId;
+
+    let savedIds = JSON.parse(localStorage.getItem(storageKey));
+
+    let randomIds;
+
+    if (savedIds) {
+        // ⭐ अगर पहले से saved हैं तो वही use करो
+        randomIds = savedIds;
+    } else {
+        // ⭐ पहली बार generate करो
+        const allIds = Object.keys(products)
+            .map(Number)
+            .filter(pid => pid !== currentId);
+
+        randomIds = allIds.sort(() => 0.5 - Math.random()).slice(0, 10);
+
+        // ⭐ save कर दो
+        localStorage.setItem(storageKey, JSON.stringify(randomIds));
+    }
+
+    const relatedSection = document.createElement('div');
+    relatedSection.className = 'related-products';
+    relatedSection.innerHTML = `
+        <div class="products-grid" id="relatedGrid"></div>
+    `;
+
+    document.querySelector('.container').insertAdjacentElement('afterend', relatedSection);
+
+    const grid = document.getElementById('relatedGrid');
+
+    randomIds.forEach(pid => {
+        const p = products[pid];
+        if (p) {
+            const card = document.createElement('a');
+            card.href = `?id=${pid}`;
+            card.className = 'product-card';
+            card.innerHTML = `
+                <img src="${p.img}" alt="${p.title}">
+                <h3>${p.title}</h3>
+                <p class="price">${p.price}</p>
+            `;
+            grid.appendChild(card);
+        }
+    });
+}
+
+// Page load पर सब कुछ run करें ⭐
+window.addEventListener('load', function() {
+    createImageSlider();
+    showRelatedProducts();
+});
+
+// GLOBAL VARIABLES ⭐
+let currentImageIndex = 0;
+let productImages = [];
+
+// MODAL IMAGE CHANGE FUNCTION ⭐
+function changeModalImage(direction) {
+  productImages = products[id].images || [products[id].img];
+  
+  currentImageIndex = (currentImageIndex + direction + productImages.length) % productImages.length;
+  
+  document.getElementById("modalImg").src = productImages[currentImageIndex];
+  document.getElementById("imageCounter").textContent = `${currentImageIndex + 1} / ${productImages.length}`;
+}
+
+// OPEN MODAL FUNCTION UPDATE ⭐
+function openModal(imgSrc) {
+  productImages = products[id].images || [products[id].img];
+  
+  // Find current index
+  currentImageIndex = productImages.indexOf(imgSrc);
+  if (currentImageIndex === -1) currentImageIndex = 0;
+  
+  const modal = document.getElementById("imageModal");
+  const modalImg = document.getElementById("modalImg");
+  
+  modalImg.src = imgSrc;
+  document.getElementById("imageCounter").textContent = `${currentImageIndex + 1} / ${productImages.length}`;
+  
+  modal.style.display = "flex";
+  document.body.style.overflow = "hidden";
+}
+
+// SLIDER CREATE FUNCTION UPDATE ⭐
+function createImageSlider() {
+  const slider = document.getElementById("imageSlider");
+  productImages = products[id].images || [products[id].img];
+  
+  slider.innerHTML = "";
+  
+  productImages.forEach((imgSrc, index) => {
+    const img = document.createElement("img");
+    img.src = imgSrc;
+    img.onclick = () => changeMainImage(imgSrc);
+    img.alt = "Product thumbnail";
+    
+    if (index === 0) {
+      img.classList.add("active");
+    }
+    
+    slider.appendChild(img);
+  });
+}
+
+</script>
+
+
+</div>
+
+</div>
+
+
+</script>
+
+
+
+</body>
+</html>
